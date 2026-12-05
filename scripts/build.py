@@ -1034,9 +1034,14 @@ def cmd_merge(frag_dir):
                 frag = None
         entry = frag.get("entry") if isinstance(frag, dict) else None
         if isinstance(entry, dict):
+            existing = find_existing(app_cfg, existing_by_bid, existing_by_name)
+            # 频道里的包体可能不是最新版；禁止低版本覆盖已发布的高版本
+            if isinstance(existing, dict) and _version_key(entry.get("version")) < _version_key(existing.get("version")):
+                entry = refresh_static_fields(existing, app_cfg)
+                log("merge", f"[{app_id}] 源版本 {entry.get('version') or '?'} 低于已发布 {existing.get('version') or '?'}，保留旧条目")
             entries.append(entry)
             frag_error = frag.get("error") if isinstance(frag, dict) else None
-            status, old_v, new_v = judge_status(app_cfg, find_existing(app_cfg, existing_by_bid, existing_by_name), entry, frag_error)
+            status, old_v, new_v = judge_status(app_cfg, existing, entry, frag_error)
             rows.append({"id": app_id, "name": app_cfg.get("name") or app_id, "status": status, "old_v": old_v, "new_v": new_v, "error": frag_error})
             continue
         error = None
