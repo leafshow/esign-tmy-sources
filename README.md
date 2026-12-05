@@ -26,19 +26,19 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 ## 最近更新
 
 <!-- changelog:start -->
-### 2026-12-05 11:24 · workflow_dispatch
+### 2026-12-05 11:56 · workflow_dispatch
 
 | App | 结果 | 版本 |
 |---|---|---|
-| DjuuMusic | 🔄 已更新 | 1.0.6 → 1.0.7 |
-| PhotosBackup | 🔄 已更新 | 0.3.8 → 0.4.1 |
+| DjuuMusic | ✅ 无更新 | 1.0.7 |
+| PhotosBackup | ✅ 无更新 | 0.4.1 |
 | RedditDeluxe | ✅ 无更新 | 2026.40.0 |
 | YouTubePlus | ⚠️ 同步失败（回落旧版本）（Release ytkace-ipa2 中没有匹配 (?i)^YouTubePlus_.*\.ipa$ 的 asset） | 21.47.6_6.0 |
 | RyukGram | ✅ 无更新 | 1.6.0 |
 | SoundCloud | ✅ 无更新 | 8.85.0_NexaSCb5 |
 | AirCard | 🔄 已更新 | ∅ → 1.3.2 |
 | PiliPlus | ✅ 无更新 | 2.2.1 |
-| Spotify | 🔄 已更新 | 9.2.0 → 9.2.2 |
+| Spotify | ✅ 无更新 | 9.2.2 |
 | 6分钟英语 | ✅ 无更新 | 5.6.6 |
 | 8 Ball Pool Crack | ✅ 无更新 | 56.31.1 |
 | AirCard汉化 | ✅ 无更新 | 1.3.2 |
@@ -48,7 +48,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | CS2手游 | ❔ 无旧条目且未产出 | — |
 | Fito | ✅ 无更新 | 3.30.0 |
 | GTA V | ✅ 无更新 | 6.5.2 |
-| GTA V | 🔄 已更新 | 6.5.2 → 6.2.1 |
+| GTA V | ✅ 无更新 | 6.5.2 |
 | 🄷🅆 Home workouts | ✅ 无更新 | 1.55.0 |
 | Husk | ✅ 无更新 | 2.0 |
 | IconLib_图标下载 | ✅ 无更新 | 2.0 |
@@ -65,7 +65,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | NFCTools | ✅ 无更新 | 3.4 |
 | One-1021 | ✅ 无更新 | 20261120 |
 | PhotoLab | ✅ 无更新 | 3.12.127 |
-| Picsew | 🔄 已更新 | 3.19.2 → 3.20.2 |
+| Picsew | ✅ 无更新 | 3.20.2 |
 | Proxyman | ✅ 无更新 | 26.1.0 |
 | Rex | ✅ 无更新 | 1.0.0 |
 | 🄷🅆 rPlayer | ✅ 无更新 | 8.1.2 |
@@ -96,7 +96,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | 锁屏启动 | ✅ 无更新 | 2.1.7 |
 | 闲鱼 | 🔄 已更新 | ∅ → 7.28.50 |
 
-共 65 个 App：更新 10 · 无更新 53 · 失败 1 · 缺片段 0
+共 65 个 App：更新 5 · 无更新 58 · 失败 1 · 缺片段 0
 
 **[完整更新日志 →](CHANGELOG.md)**
 <!-- changelog:end -->
