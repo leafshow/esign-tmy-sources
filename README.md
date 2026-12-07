@@ -26,11 +26,11 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 ## 最近更新
 
 <!-- changelog:start -->
-### 2026-12-07 21:13 · workflow_dispatch
+### 2026-12-08 00:14 · workflow_dispatch
 
 | App | 结果 | 版本 |
 |---|---|---|
-| DjuuMusic | ✅ 无更新 | 1.0.7 |
+| DjuuMusic | 🔄 已更新 | 1.0.7 → 1.0.8 |
 | PhotosBackup | ✅ 无更新 | 0.4.1 |
 | RedditDeluxe | ✅ 无更新 | 2026.40.0 |
 | YouTubePlus | ⚠️ 同步失败（回落旧版本）（Release youproextra-ipa4 中没有匹配 (?i)^YouTubePlus_.*\.ipa$ 的 asset） | 21.47.6_6.0 |
@@ -96,7 +96,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | 锁屏启动 | ✅ 无更新 | 2.1.7 |
 | 闲鱼 | 🔄 已更新 | ∅ → 7.28.50 |
 
-共 65 个 App：更新 5 · 无更新 58 · 失败 1 · 缺片段 0
+共 65 个 App：更新 6 · 无更新 57 · 失败 1 · 缺片段 0
 
 **[完整更新日志 →](CHANGELOG.md)**
 <!-- changelog:end -->
