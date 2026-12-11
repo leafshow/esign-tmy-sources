@@ -26,15 +26,15 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 ## 最近更新
 
 <!-- changelog:start -->
-### 2026-12-11 18:51 · workflow_dispatch
+### 2026-12-11 19:06 · workflow_dispatch
 
 | App | 结果 | 版本 |
 |---|---|---|
-| DjuuMusic | 🔄 已更新 | 1.0.8 → 1.0.9 |
+| DjuuMusic | ✅ 无更新 | 1.0.9 |
 | PhotosBackup | ✅ 无更新 | 0.4.1 |
 | RedditDeluxe | ✅ 无更新 | 2026.40.0 |
-| YouTubePlus | 🔄 已更新 | 21.47.6_6.0 → 21.49.5_6.0.1 |
-| RyukGram | 🔄 已更新 | 1.6.0 → 2.0.0 |
+| YouTubePlus | ✅ 无更新 | 21.49.5_6.0.1 |
+| RyukGram | ✅ 无更新 | 2.0.0 |
 | SoundCloud | ✅ 无更新 | 8.85.0_NexaSCb5 |
 | AirCard | 🔄 已更新 | ∅ → 1.3.2 |
 | PiliPlus | ✅ 无更新 | 2.2.1 |
@@ -96,7 +96,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | 锁屏启动 | ✅ 无更新 | 2.1.7 |
 | 闲鱼 | ❔ 无旧条目且未产出（422 Client Error: Unprocessable Entity for url: https://uploads.github.com/repos/leafshow/esign-tmy-sources/releases/450948582/assets?name=__-089b1d95_com.taobao.fleamarket_7.28.50.ipa） | — |
 
-共 65 个 App：更新 7 · 无更新 56 · 失败 0 · 缺片段 0
+共 65 个 App：更新 4 · 无更新 59 · 失败 0 · 缺片段 0
 
 **[完整更新日志 →](CHANGELOG.md)**
 <!-- changelog:end -->
