@@ -138,31 +138,47 @@ def gh_api(url):
 
 
 def pick_github_release(src):
-    """抓取仓库最新 Release（不含 prerelease/draft），返回 meta dict。"""
+    """抓取仓库最新 Release（不含 prerelease/draft），返回 meta dict。
+
+    若 releases/latest 中的 asset 均不匹配 assetPattern（上游新增了其它
+    变体排在前面，如 YouProEXTRA 的 ytkace-*），则回退遍历全部 Release，
+    按发布时间倒序取第一个匹配的 asset。
+    """
     owner, repo = parse_github_repo(src["url"])
-    rel = gh_api(f"https://api.github.com/repos/{owner}/{repo}/releases/latest")
     pattern = src.get("assetPattern") or r"(?i)\.ipa$"
-    assets = [a for a in rel.get("assets") or [] if re.search(pattern, a.get("name", ""))]
-    if not assets:
-        raise ValueError(f"Release {rel.get('tag_name')} 中没有匹配 {pattern} 的 asset")
-    asset = assets[0]
-    tag = str(rel.get("tag_name") or "").strip()
-    version = tag[1:] if tag[:1] in "vV" else tag
-    vp = src.get("versionPattern")  # tag 非版本号形式（如 ytl-ipa8）时从文件名提取真实版本
-    if vp:
-        m = re.search(vp, asset.get("name", ""))
-        if m:
-            version = m.group(1) if m.groups() else m.group(0)
-    body = (rel.get("body") or "").strip()
-    return {
-        "version": version,
-        "versionDate": rel.get("published_at") or rel.get("created_at"),
-        "versionDescription": body,
-        "downloadURL": asset.get("browser_download_url"),
-        "size": asset.get("size"),
-        "iconURL": "", "tintColor": "", "developerName": "",
-        "localizedDescription": body,
-    }
+
+    def extract(rel):
+        assets = [a for a in rel.get("assets") or [] if re.search(pattern, a.get("name", ""))]
+        if not assets:
+            return None
+        asset = assets[0]
+        tag = str(rel.get("tag_name") or "").strip()
+        version = tag[1:] if tag[:1] in "vV" else tag
+        vp = src.get("versionPattern")  # tag 非版本号形式（如 ytl-ipa8）时从文件名提取真实版本
+        if vp:
+            m = re.search(vp, asset.get("name", ""))
+            if m:
+                version = m.group(1) if m.groups() else m.group(0)
+        body = (rel.get("body") or "").strip()
+        return {
+            "version": version,
+            "versionDate": rel.get("published_at") or rel.get("created_at"),
+            "versionDescription": body,
+            "downloadURL": asset.get("browser_download_url"),
+            "size": asset.get("size"),
+            "iconURL": "", "tintColor": "", "developerName": "",
+            "localizedDescription": body,
+        }
+
+    meta = extract(gh_api(f"https://api.github.com/repos/{owner}/{repo}/releases/latest"))
+    if meta:
+        return meta
+    # 回退：遍历全部 Release（API 按创建时间倒序），取第一个匹配 asset 的
+    for r in gh_api(f"https://api.github.com/repos/{owner}/{repo}/releases?per_page=100"):
+        meta = extract(r)
+        if meta:
+            return meta
+    raise ValueError(f"仓库 {owner}/{repo} 所有 Release 中都没有匹配 {pattern} 的 asset")
 
 
 def itunes_release_notes(bid):
