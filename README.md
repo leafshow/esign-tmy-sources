@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 ## 最近更新
 
 <!-- changelog:start -->
-### 2026-12-11 19:06 · workflow_dispatch
+### 2026-12-11 19:42 · workflow_dispatch
 
 | App | 结果 | 版本 |
 |---|---|---|
@@ -94,9 +94,9 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | 练写字 | ✅ 无更新 | 4.0.1 |
 | 鉴黄放映机 | ✅ 无更新 | 1.4.11 |
 | 锁屏启动 | ✅ 无更新 | 2.1.7 |
-| 闲鱼 | ❔ 无旧条目且未产出（422 Client Error: Unprocessable Entity for url: https://uploads.github.com/repos/leafshow/esign-tmy-sources/releases/450948582/assets?name=__-089b1d95_com.taobao.fleamarket_7.28.50.ipa） | — |
+| 闲鱼 | 🔄 已更新 | ∅ → 7.28.50 |
 
-共 65 个 App：更新 4 · 无更新 59 · 失败 0 · 缺片段 0
+共 65 个 App：更新 5 · 无更新 59 · 失败 0 · 缺片段 0
 
 **[完整更新日志 →](CHANGELOG.md)**
 <!-- changelog:end -->
