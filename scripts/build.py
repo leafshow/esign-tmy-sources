@@ -127,6 +127,27 @@ def gh_headers(token):
     return {"Accept": "application/vnd.github+json", "User-Agent": UA, "Authorization": f"Bearer {token}"}
 
 
+def gh_paginate(url, token, timeout=TIMEOUT):
+    """GET 并遍历 Link 分页，返回所有页拼接的列表（release assets 等）。"""
+    headers = gh_headers(token)
+    out = []
+    next_url = url
+    while next_url:
+        resp = requests.get(next_url, headers=headers, timeout=timeout)
+        resp.raise_for_status()
+        data = resp.json()
+        if isinstance(data, list):
+            out.extend(data)
+        next_url = None
+        link = resp.headers.get("Link") or ""
+        for part in link.split(","):
+            m = re.search(r'<([^>]+)>;\s*rel="next"', part)
+            if m:
+                next_url = m.group(1)
+                break
+    return out
+
+
 def gh_api(url):
     headers = {"Accept": "application/vnd.github+json", "User-Agent": UA}
     token = os.environ.get("GITHUB_TOKEN") or ""  # Actions 内置 token，避免匿名限额
@@ -467,9 +488,8 @@ def ensure_gh_release(repo, token, tag):
 def gh_upload_asset(repo, token, release_id, name, path):
     """上传 asset（同名先删），返回资产大小。"""
     headers = gh_headers(token)
-    resp = requests.get(f"https://api.github.com/repos/{repo}/releases/{release_id}/assets?per_page=100", headers=headers, timeout=TIMEOUT)
-    resp.raise_for_status()
-    for a in resp.json():
+    assets = gh_paginate(f"https://api.github.com/repos/{repo}/releases/{release_id}/assets?per_page=100", token)
+    for a in assets:
         if a.get("name") == name:
             resp = requests.delete(a["url"], headers=headers, timeout=TIMEOUT)
             resp.raise_for_status()
@@ -548,7 +568,9 @@ def cleanup_legacy_assets():
         resp = requests.get(f"https://api.github.com/repos/{repo}/releases/tags/{tag}", headers=headers, timeout=TIMEOUT)
         if resp.status_code != 200:
             return
-        assets = resp.json().get("assets") or []
+        release = resp.json()
+        release_id = release.get("id")
+        assets = gh_paginate(f"https://api.github.com/repos/{repo}/releases/{release_id}/assets?per_page=100", token) if release_id else []
         removed = 0
         for a in assets:
             name = a.get("name") or ""
