@@ -82,6 +82,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # 完整历史：并行 run 时远端已有新提交，浅克隆会导致 push 被拒
 
       - uses: actions/setup-python@v5
         with:
@@ -111,5 +113,13 @@ jobs:
             echo "No changes"
           else
             if [ -f out/commit_msg.txt ]; then git commit -F out/commit_msg.txt; else git commit -m "chore: auto update source $(date -u +%F)"; fi
-            git push
+            # 并行 run 可能同时 commit，push 前 pull --rebase 重试（最多 5 次）
+            for i in 1 2 3 4 5; do
+              if git push; then
+                break
+              fi
+              echo "push 被拒，pull --rebase 后重试 ($i)"
+              git pull --rebase origin main || { echo "rebase 冲突，放弃本次提交"; git rebase --abort; break 2; }
+              git push || { echo "重试 $i 次后仍失败"; break 2; }
+            done
           fi

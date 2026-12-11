@@ -486,19 +486,32 @@ def ensure_gh_release(repo, token, tag):
 
 
 def gh_upload_asset(repo, token, release_id, name, path):
-    """上传 asset（同名先删），返回资产大小。"""
+    """上传 asset（同名先删，并发安全），返回资产大小。"""
     headers = gh_headers(token)
-    assets = gh_paginate(f"https://api.github.com/repos/{repo}/releases/{release_id}/assets?per_page=100", token)
-    for a in assets:
-        if a.get("name") == name:
-            resp = requests.delete(a["url"], headers=headers, timeout=TIMEOUT)
-            resp.raise_for_status()
-    with open(path, "rb") as f:
-        resp = requests.post(
-            f"https://uploads.github.com/repos/{repo}/releases/{release_id}/assets?name={quote(name)}",
-            headers={**headers, "Content-Type": "application/octet-stream"},
-            data=f, timeout=1800,
-        )
+
+    def _delete_existing():
+        # 并发 run 可能同时上传同名 asset：删除后重查一次，尽量清干净
+        assets = gh_paginate(f"https://api.github.com/repos/{repo}/releases/{release_id}/assets?per_page=100", token)
+        for a in assets:
+            if a.get("name") == name:
+                requests.delete(a["url"], headers=headers, timeout=TIMEOUT).raise_for_status()
+
+    def _post():
+        with open(path, "rb") as f:
+            return requests.post(
+                f"https://uploads.github.com/repos/{repo}/releases/{release_id}/assets?name={quote(name)}",
+                headers={**headers, "Content-Type": "application/octet-stream"},
+                data=f, timeout=1800,
+            )
+
+    # 首次尝试：先删同名再上传
+    _delete_existing()
+    resp = _post()
+    # TOCTOU 竞态：两个并发进程都判断 asset 不存在，第二个 POST 会 422 already_exists。
+    # 此时重新拉取并强制删除同名 asset 后再试一次。
+    if resp.status_code == 422 and "already_exists" in resp.text:
+        _delete_existing()
+        resp = _post()
     resp.raise_for_status()
     return resp.json().get("size", Path(path).stat().st_size)
 
