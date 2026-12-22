@@ -49,14 +49,14 @@
       "name": "YouTubePlus",
       "bundleIdentifier": "com.google.ios.youtube",
       "developerName": "mrdrvt99 (YTLite)",
-      "version": "21.50.4_6.0.3",
-      "versionDate": "2026-12-21T14:23:55Z",
+      "version": "21.51.1_6.0.3",
+      "versionDate": "2026-12-21T19:12:09Z",
       "versionDescription": "### Latest Release, ENJOY!!\r\n\r\n**Cracked by** [@itzzace](https://github.com/itzzace)\r\n\r\n> [!NOTE]\r\n> - 🔑 No subscription required. \r\n> - ✅ New Downloads manager.\r\n> - 📺 4KHDR support. YTUHD fallback support for older devices/iOS17+. \r\n> - 📝 [6.0.3 release notes](https://github.com/dayanch96/YTLite/releases/tag/v6.0.3)\r\n> - 🫧  Liquid Glass and iPhone Duo support. disable native tab bar option.\r\n>\r\n> - - -\r\n> #### Extra Tweaks: \r\n> - `YouPip` `YTUHD` `YTweaks` `YTABConfig` `YouQuality` `YouChooseQuality` `YouGetCaption` `YTLowContrastMode` \r\n> -  `Return-YouTube-Dislikes` `DontEatMyContent` `Open in YouTube (Safari Extension)` `VolumeBoostYT`\r\n\r\n> [!WARNING]\r\n> - 21.34.3+ builds require iOS 17+ now.",
-      "downloadURL": "https://gh-proxy.com/https://github.com/mrdrvt99/YouProEXTRA/releases/download/ytl-ipa7/YouTubePlus_21.50.4_6.0.3.ipa",
+      "downloadURL": "https://gh-proxy.com/https://github.com/mrdrvt99/YouProEXTRA/releases/download/ytl-ipa7/YouTubePlus_21.51.1_6.0.3.ipa",
       "localizedDescription": "YouTube 增强版（YouPro/YTLite/YTKillerPlus 构建）：免订阅解锁 Premium、完整 4K HDR、新版下载管理器，基于官方客户端注入 YTLite",
       "iconURL": "https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/assets/icons/youtube.png",
       "tintColor": "FF0000",
-      "size": 157838184,
+      "size": 158453359,
       "type": 1
     },
     {
