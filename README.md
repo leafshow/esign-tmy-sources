@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 ## 最近更新
 
 <!-- changelog:start -->
-### 2026-12-23 15:17 · workflow_dispatch
+### 2026-12-23 18:16 · workflow_dispatch
 
 | App | 结果 | 版本 |
 |---|---|---|
@@ -62,7 +62,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | 🄷🅆 MiraPlay | ✅ 无更新 | 1.13 |
 | 🄷🅆 NeoServer | ✅ 无更新 | 8.4.8 |
 | Netflix ✨✨GeNiUs@FFipa | ✅ 无更新 | 3.3.4 |
-| NFCTools | ✅ 无更新 | 3.4 |
+| NFCTools | ⚠️ 同步失败（回落旧版本）（频道中未找到匹配的 .ipa 文件） | 3.4 |
 | One-1021 | ✅ 无更新 | 20261120 |
 | PhotoLab | ✅ 无更新 | 3.12.127 |
 | Picsew | ✅ 无更新 | 3.20.2 |
@@ -96,7 +96,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | 锁屏启动 | ✅ 无更新 | 2.1.7 |
 | 闲鱼 | 🔄 已更新 | ∅ → 7.28.50 |
 
-共 65 个 App：更新 5 · 无更新 59 · 失败 0 · 缺片段 0
+共 65 个 App：更新 5 · 无更新 58 · 失败 1 · 缺片段 0
 
 **[完整更新日志 →](CHANGELOG.md)**
 <!-- changelog:end -->
