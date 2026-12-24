@@ -752,7 +752,7 @@ def process_tg_app(app_cfg, existing):
 
 
 def load_existing_maps():
-    """读现有 app.json，返回 (by_bundleId, by_name) 两张旧条目查找表。"""
+    """读现有 app.json，返回 (by_bundleId, by_name, by_id) 三张旧条目查找表。"""
     apps = []
     if APP_JSON_PATH.exists():
         try:
@@ -763,13 +763,22 @@ def load_existing_maps():
     return (
         {a.get("bundleIdentifier"): a for a in valid},
         {a.get("name"): a for a in valid},
+        {str(a.get("id") or "").strip(): a for a in valid if str(a.get("id") or "").strip()},
     )
 
 
-def find_existing(app_cfg, existing_by_bid, existing_by_name):
-    """预查旧条目：bid 精确匹配；TG 变体按资产名前缀匹配；JSON 模式用 name 兜底。"""
-    existing = existing_by_bid.get(app_cfg.get("bundleIdentifier") or "")
-    aid = ascii_slug(app_cfg.get("id") or "")
+def find_existing(app_cfg, existing_by_bid, existing_by_name, existing_by_id=None):
+    """预查旧条目：id 精确匹配；bid 精确匹配；TG 变体按资产名前缀匹配；JSON 模式用 name 兜底。"""
+    app_id = str(app_cfg.get("id") or "").strip()
+    aid = ascii_slug(app_id)
+    existing = None
+    if app_id and existing_by_id:
+        existing = existing_by_id.get(app_id)
+        if existing is not None:
+            return existing
+    cfg_bid = str(app_cfg.get("bundleIdentifier") or "").strip()
+    if existing is None and cfg_bid:
+        existing = existing_by_bid.get(app_cfg.get("bundleIdentifier") or "")
     if existing is None and aid:
         prefix_matches = [e for e in existing_by_bid.values()
                           if isinstance(e, dict)
@@ -868,13 +877,19 @@ def _version_key(version):
 
 
 def dedupe_apps(entries):
-    """同应用只保留最新版本：bundleIdentifier 相同视为同应用；无 bid 时按名称兜底。"""
+    """同应用只保留最新版本：id 相同视为同应用；无 id 时按 bundleIdentifier 兜底，再按名称兜底。"""
     selected = {}
     for index, entry in enumerate(entries):
         if not isinstance(entry, dict):
             continue
+        app_id = str(entry.get("id") or "").strip()
         bid = str(entry.get("bundleIdentifier") or "").strip()
-        key = ("bid", bid) if bid else ("name", str(entry.get("name") or "").strip())
+        if app_id:
+            key = ("id", app_id)
+        elif bid:
+            key = ("bid", bid)
+        else:
+            key = ("name", str(entry.get("name") or "").strip())
         rank = (
             _version_key(entry.get("version")),
             str(entry.get("versionDate") or ""),
@@ -1017,13 +1032,13 @@ def main():
     """全量模式：一轮处理所有 App 并写出 app.json（本地调试用；Actions 走粒子模式）。"""
     global CFG
     CFG = load_json(CONFIG_PATH)
-    existing_by_bid, existing_by_name = load_existing_maps()
+    existing_by_bid, existing_by_name, existing_by_id = load_existing_maps()
 
     entries, failed = [], []
     rows = []
     for app_cfg in enabled_apps():
         app_id = app_cfg.get("id") or app_cfg.get("name") or "unknown"
-        existing = find_existing(app_cfg, existing_by_bid, existing_by_name)
+        existing = find_existing(app_cfg, existing_by_bid, existing_by_name, existing_by_id)
         entry, err = process_one(app_cfg, existing, existing_by_bid)
         if err:
             failed.append(app_id)
@@ -1048,8 +1063,8 @@ def cmd_only(app_id, fragment_path):
     candidates = [a for a in enabled_apps() if (a.get("id") or a.get("name") or "unknown") == app_id]
     if not candidates:
         raise SystemExit(f"未找到启用的 App 配置: {app_id}")
-    existing_by_bid, existing_by_name = load_existing_maps()
-    existing = find_existing(candidates[0], existing_by_bid, existing_by_name)
+    existing_by_bid, existing_by_name, existing_by_id = load_existing_maps()
+    existing = find_existing(candidates[0], existing_by_bid, existing_by_name, existing_by_id)
     entry, err = process_one(candidates[0], existing, existing_by_bid)
     if not isinstance(entry, dict):
         entry = None
@@ -1068,7 +1083,7 @@ def cmd_merge(frag_dir):
     """
     global CFG
     CFG = load_json(CONFIG_PATH)
-    existing_by_bid, existing_by_name = load_existing_maps()
+    existing_by_bid, existing_by_name, existing_by_id = load_existing_maps()
     frag_dir = Path(frag_dir)
     covered_existing = set()
 
@@ -1085,9 +1100,25 @@ def cmd_merge(frag_dir):
                 frag = None
         entry = frag.get("entry") if isinstance(frag, dict) else None
         if isinstance(entry, dict):
-            existing = find_existing(app_cfg, existing_by_bid, existing_by_name)
-            # 频道里的包体可能不是最新版；禁止低版本覆盖已发布的高版本
-            if isinstance(existing, dict) and _version_key(entry.get("version")) < _version_key(existing.get("version")):
+            # 片段外层带 config id；写入 entry 使 dedupe 能区分同 bundleId 的不同变体
+            entry.setdefault("id", app_id)
+            existing = find_existing(app_cfg, existing_by_bid, existing_by_name, existing_by_id)
+            # 频道里的包体可能不是最新版；禁止低版本覆盖已发布的高版本。
+            # 仅当 existing 与当前配置是同一 id（或 existing 无 id）时才可比，
+            # 否则同 bundleId 的其它变体会被当成基线，导致新变体被对方的旧条目吞掉。
+            # 只有 existing 已带同一 config id 才是同体；旧条目无 id 且 config 有 id 时按独立变体处理，
+            # 避免同 bundleId 的其它变体（gta_v_优化版本 vs 优化增强）被对方的旧条目吞掉。
+            # 版本保护若命中会把 entry 替换成不带 id 的旧条目副本，后续 dedupe 会把它折叠掉。
+            same_identity = False
+            if isinstance(existing, dict):
+                ex_id = str(existing.get("id") or "").strip()
+                if ex_id:
+                    same_identity = ex_id == app_id
+                elif not app_id:
+                    ex_name = str(existing.get("name") or "").strip()
+                    new_name = str(entry.get("name") or "").strip()
+                    same_identity = bool(ex_name and new_name and ex_name == new_name)
+            if same_identity and _version_key(entry.get("version")) < _version_key(existing.get("version")):
                 entry = refresh_static_fields(existing, app_cfg)
                 log("merge", f"[{app_id}] 源版本 {entry.get('version') or '?'} 低于已发布 {existing.get('version') or '?'}，保留旧条目")
             entries.append(entry)
@@ -1100,7 +1131,7 @@ def cmd_merge(frag_dir):
             failed.append(app_id)
             error = frag.get("error")
             log("merge", f"[{app_id}] 片段无可用条目 (error: {error})，回落旧条目")
-        existing = find_existing(app_cfg, existing_by_bid, existing_by_name)
+        existing = find_existing(app_cfg, existing_by_bid, existing_by_name, existing_by_id)
         if isinstance(existing, dict):
             bid = str(existing.get("bundleIdentifier") or "").strip()
             name = str(existing.get("name") or "").strip()
@@ -1113,6 +1144,8 @@ def cmd_merge(frag_dir):
                 missing.append(app_id)
                 log("merge", f"[{app_id}] 缺少片段（job 崩溃或被取消?），回落旧条目")
             final = refresh_static_fields(existing, app_cfg)
+            # 回落条目同样带上 config id，否则同 bundleId 变体会在 dedupe 阶段互相吞并
+            final["id"] = app_id
             entries.append(final)
             rows.append({"id": app_id, "name": app_cfg.get("name") or app_id, "status": "failed" if frag is not None else "missing", "old_v": existing.get("version") or "", "new_v": existing.get("version") or "", "error": error})
         else:

@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 .vscode/
 .venv/
+*.session
+.DS_Store
