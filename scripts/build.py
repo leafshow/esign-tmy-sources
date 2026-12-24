@@ -1053,6 +1053,33 @@ def main():
     sys.exit(1 if failed else 0)
 
 
+def backfill_bundle_ids(entries):
+    """把本轮解析到的 bundleIdentifier 回写进配置，避免下一轮重复下载整包。
+
+    TG 消息不带 bundleId，未配置时只能下载 IPA 解析（大包每轮多花数分钟）。
+    这里只补空值、不改已有值；值来源是本轮已产出的条目，因此与源保持一致。
+    """
+    by_id = {str(e.get("id") or "").strip(): e for e in entries if isinstance(e, dict)}
+    if not by_id:
+        return
+    changed = []
+    for app_cfg in CFG.get("apps", []):
+        if not isinstance(app_cfg, dict) or app_cfg.get("enabled") is False:
+            continue
+        if str(app_cfg.get("bundleIdentifier") or "").strip():
+            continue
+        entry = by_id.get(str(app_cfg.get("id") or "").strip())
+        bid = str((entry or {}).get("bundleIdentifier") or "").strip()
+        if not bid:
+            continue
+        app_cfg["bundleIdentifier"] = bid
+        changed.append(f"{app_cfg.get('id')}={bid}")
+    if not changed:
+        return
+    save_json(CONFIG_PATH, CFG)
+    log("config", f"已回写 bundleIdentifier: {', '.join(changed)}")
+
+
 def cmd_only(app_id, fragment_path):
     """粒子模式：只同步单个 App，把结果写入片段文件供 publish 汇总。
 
@@ -1155,6 +1182,7 @@ def cmd_merge(frag_dir):
             rows.append({"id": app_id, "name": app_cfg.get("name") or app_id, "status": "absent", "old_v": "", "new_v": "", "error": error})
 
     save_json(APP_JSON_PATH, render_source(entries))
+    backfill_bundle_ids(entries)
     cleanup_legacy_assets()
     log("summary", f"共 {len(entries)} 个 App；同步失败 {len(failed)}{': ' + ','.join(failed) if failed else ''}"
                    f"；缺片段 {len(missing)}{': ' + ','.join(missing) if missing else ''}（均已回落旧条目）")
