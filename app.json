@@ -15,7 +15,8 @@
       "iconURL": "https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/assets/icons/djuumusic.png",
       "tintColor": "B4426A",
       "size": 977992,
-      "type": 1
+      "type": 1,
+      "id": "djuumusic"
     },
     {
       "name": "PhotosBackup",
@@ -29,7 +30,8 @@
       "iconURL": "https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/assets/icons/photosbackup.png",
       "tintColor": "",
       "size": 2973509,
-      "type": 1
+      "type": 1,
+      "id": "photosbackup"
     },
     {
       "name": "RedditDeluxe",
@@ -43,7 +45,8 @@
       "iconURL": "https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/assets/icons/redditdeluxe.png",
       "tintColor": "FF4500",
       "size": 139614818,
-      "type": 1
+      "type": 1,
+      "id": "redditdeluxe"
     },
     {
       "name": "YouTubePlus",
@@ -57,7 +60,8 @@
       "iconURL": "https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/assets/icons/youtube.png",
       "tintColor": "FF0000",
       "size": 158453359,
-      "type": 1
+      "type": 1,
+      "id": "youtube"
     },
     {
       "name": "RyukGram",
@@ -71,7 +75,8 @@
       "iconURL": "https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/assets/icons/ryukgram.png",
       "tintColor": "DD2A7B",
       "size": 411191619,
-      "type": 1
+      "type": 1,
+      "id": "ryukgram"
     },
     {
       "name": "SoundCloud",
@@ -85,7 +90,23 @@
       "iconURL": "https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/assets/icons/soundcloud.png",
       "tintColor": "FF5500",
       "size": 245276851,
-      "type": 1
+      "type": 1,
+      "id": "soundcloud"
+    },
+    {
+      "name": "AirCard",
+      "bundleIdentifier": "com.mak5er.aircard",
+      "developerName": "Mak5er",
+      "version": "1.3.2",
+      "versionDate": "2026-10-04T12:22:53Z",
+      "versionDescription": "## What's Changed in v1.3.2 🚀\n\nThis update brings full feature parity with AirCard macOS v1.2.6, restores robust card discovery across all iOS versions, introduces automatic bank/network recognition with custom card nicknames, delivers an ultra-fast tunnel cache (0.02s connections), and completely resolves wallpaper flashing for Collections and Mercury wallpapers.\n\n### 💳 Wallet Card Discovery & Bank Identification\n• **Universal Wallet Log Parser**: Ported the proven `WalletScanParser` from AirCard macOS. Captures cards from `Dashboard loading (...): for SOO+`, `passIDs[InSession]`, `passIDs[global]`, and modern JSON NFC activations (`\"identifier\": \"HEX\"`).\n• **Automatic Bank & Network Detection**: Recognizes Visa, Mastercard, American Express, UnionPay, Discover, and JCB via applet AIDs during selection.\n• **Card Nicknames (Rename)**: Added a direct **Rename** button (✏️) so you can give your cards friendly names like *\"Monobank\"*, *\"Salary Card\"*, or *\"Revolut\"*, safely persisted in app settings.\n• **28-Character Fallback Token Matcher**: Restores dependable card discovery on devices where standard log patterns are redacted.\n\n### ⚡ Ultra-Fast Tunnel Routing (from 10s to 0.02s!)\n• **Working Route Caching**: `rust-core` now caches the active RSD connection route (`LAST_WORKING_ROUTE`), eliminating repeated port and interface scanning.\n• **RSD-First Priority**: Connects directly via RemoteXPC on port 49152, bypassing slow Lockdown retries and broken pipes on iOS 18+.\n• **Eliminated Loopback Policy Drops**: Removed local loopback attempts that caused `policy drop` control channel errors.\n\n### 🖼 Wallpapers (.tendies) — Collections & Mercury Fixes\n• **Dual Injection on iOS 18+**: Wallpapers are now injected into both their primary bundle (`com.apple.WallpaperKit.CollectionsPoster` or `com.apple.MercuryPoster`) and the modern iOS 18+ application container (`com.apple.Posters.CollectionsPosterApp` / `com.apple.Posters.MercuryPosterApp`).\n• **Metadata Synchronization**: Fixed a critical issue where `Wallpaper.plist`'s numeric identifier was randomized out-of-sync with `suggestionMetadata.plist` (`7400.DYNAMIC`), causing wallpapers like Windows 11 to vanish from the Lock Screen gallery.\n• **Mercury Wallpaper Support**: Added recognition for `mercury-descriptors` container folders and registered `com.apple.Posters.MercuryPosterApp` in `PersistedPosterContainerBundleIdentifiers`.\n• **NeoSpring Respring**: Instant springboard reload to apply wallpaper preferences immediately.\n\n### 🧪 Quality & Testing\n• All 24 unit tests passing (`TendiesEngineTests`, `WalletScanParserTests`, `CardPhotoCropTests`, `CardPhotoPickerTests`).\n\n**Full Changelog**: https://github.com/Mak5er/AirCard-iOS/compare/v1.3.1...v1.3.2",
+      "downloadURL": "https://gh-proxy.com/https://github.com/Mak5er/AirCard-iOS/releases/download/v1.3.2/AirCard-iOS.ipa",
+      "localizedDescription": "Apple Wallet 卡片皮肤与锁屏密码主题（iOS 27+）",
+      "iconURL": "https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/assets/icons/aircard.png",
+      "tintColor": "",
+      "size": 4638147,
+      "type": 1,
+      "id": "aircard"
     },
     {
       "name": "PiliPlus",
@@ -99,7 +120,8 @@
       "iconURL": "https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/assets/icons/piliplus.png",
       "tintColor": "5DBE8A",
       "size": 25053075,
-      "type": 1
+      "type": 1,
+      "id": "piliplus"
     },
     {
       "name": "Spotify",
@@ -113,7 +135,8 @@
       "iconURL": "https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/assets/icons/spotify.png",
       "tintColor": "1DB954",
       "size": 143420947,
-      "type": 1
+      "type": 1,
+      "id": "spotify"
     },
     {
       "name": "6分钟英语",
@@ -127,7 +150,8 @@
       "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.dream.6MinEnglish.png",
       "tintColor": "007AFF",
       "size": 63142266,
-      "type": 1
+      "type": 1,
+      "id": "6分钟英语"
     },
     {
       "name": "8 Ball Pool Crack",
@@ -141,7 +165,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/fc/62/12/fc6212c5-7216-9e11-0e82-a982fffb2d5e/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 91902694,
-      "type": 1
+      "type": 1,
+      "id": "8_ball_pool_crack"
     },
     {
       "name": "AirCard汉化",
@@ -155,7 +180,8 @@
       "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.mak5er.aircard.png",
       "tintColor": "007AFF",
       "size": 4616955,
-      "type": 1
+      "type": 1,
+      "id": "aircard汉化"
     },
     {
       "name": "APP",
@@ -169,7 +195,8 @@
       "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.pxx917144686.App.png",
       "tintColor": "007AFF",
       "size": 45449454,
-      "type": 1
+      "type": 1,
+      "id": "app"
     },
     {
       "name": "🄷🅆 Citrus",
@@ -183,7 +210,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/76/f0/b2/76f0b24b-8cbb-ab0b-e16e-b5e36831cd21/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 74777147,
-      "type": 1
+      "type": 1,
+      "id": "citrus"
     },
     {
       "name": "com.taobao.fleamarket",
@@ -197,7 +225,23 @@
       "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.taobao.fleamarket.png",
       "tintColor": "007AFF",
       "size": 173177693,
-      "type": 1
+      "type": 1,
+      "id": "com_taobao_fleamarket_eeveedecrypter"
+    },
+    {
+      "name": "CS2手游",
+      "bundleIdentifier": "com.ScarletWork.CounterFlame",
+      "developerName": "ResourcePlanet",
+      "version": "1.3.0.1",
+      "versionDate": "2026-11-20T08:55:27+00:00",
+      "versionDescription": "☺️CS2手游  1.3.0\n\n✅国外私人制作可联网加好友等\n✅解锁所有刀，手套，枪皮等\n✅游戏已中文汉化\n✅加入自瞄绘制等，修复重进对局结束皮肤消失问题\n✅巨魔或者 证书签名安装软件\n\n🏷#CSGO #CS2 #游戏\n\n❇️ 资源频道               💬交流群组",
+      "downloadURL": "https://gh-proxy.com/https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/cs2_-700924f0_com.ScarletWork.CounterFlame_1.3.0.1.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.ScarletWork.CounterFlame.png",
+      "tintColor": "007AFF",
+      "size": 1837241664,
+      "type": 1,
+      "id": "cs2手游_自瞄绘制皮肤解锁等"
     },
     {
       "name": "Fito",
@@ -211,7 +255,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/48/f0/b2/48f0b203-34ec-3862-dcc0-5bdd9749689a/app-0-0-1x_U007ephone-0-0-0-1-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 87963208,
-      "type": 1
+      "type": 1,
+      "id": "fito"
     },
     {
       "name": "GTA V",
@@ -225,7 +270,23 @@
       "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_kuka.ioskuka.gtavios.png",
       "tintColor": "007AFF",
       "size": 86189583,
-      "type": 1
+      "type": 1,
+      "id": "gta_v_优化增强"
+    },
+    {
+      "name": "GTA V",
+      "bundleIdentifier": "kuka.ioskuka.gtavios",
+      "developerName": "ResourcePlanet",
+      "version": "6.2.1",
+      "versionDate": "2026-11-20T08:55:27+00:00",
+      "versionDescription": "☺️GTA V  6.2.1\n\n✅支持中文剧情模式等\n✅优化增加在线下载等，资源包下载 资源包下载2\n✅在线Mod下载加载\n✅根据kevinerikjs开源制作优化\n✅内置所有作弊功能，无敌秒杀刷车武器都有\n✅模组使用教程，里面包含所有GTA所有模组文件，有部分模组不支持iOS，后续会优化筛选掉不支持的\n✅巨魔或者 证书签名安装软件\n\n🏷️#GTAV #游戏\n\n❇️ 资源频道               💬交流群组",
+      "downloadURL": "https://gh-proxy.com/https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/gta_v_-a0d3a965_kuka.ioskuka.gtavios_6.2.1.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_kuka.ioskuka.gtavios.png",
+      "tintColor": "007AFF",
+      "size": 85215950,
+      "type": 1,
+      "id": "gta_v_优化版本"
     },
     {
       "name": "🄷🅆 Home workouts",
@@ -239,7 +300,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5b/11/c5/5b11c5e2-0081-9ed4-f9b8-48f8e38cbeb1/AppIcon-0-0-1x_U007epad-0-6-0-sRGB-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 200289648,
-      "type": 1
+      "type": 1,
+      "id": "home_workouts"
     },
     {
       "name": "Husk",
@@ -253,7 +315,8 @@
       "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.husk.app.png",
       "tintColor": "007AFF",
       "size": 110921859,
-      "type": 1
+      "type": 1,
+      "id": "husk_秋名山"
     },
     {
       "name": "IconLib_图标下载",
@@ -267,7 +330,8 @@
       "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.iosdump.tpk.png",
       "tintColor": "007AFF",
       "size": 5780902,
-      "type": 1
+      "type": 1,
+      "id": "iconlib_图标下载"
     },
     {
       "name": "🄷🅆 iCost",
@@ -281,7 +345,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/72/cf/6d/72cf6d75-b005-1905-2410-61c364078e8f/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 58629071,
-      "type": 1
+      "type": 1,
+      "id": "icost"
     },
     {
       "name": "INSAV瑟瑟",
@@ -295,7 +360,8 @@
       "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.ios151.insav.png",
       "tintColor": "007AFF",
       "size": 901635,
-      "type": 1
+      "type": 1,
+      "id": "insav瑟瑟"
     },
     {
       "name": "LaunchX",
@@ -309,7 +375,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/1c/70/84/1c7084f2-322d-965d-a093-13fde5197caa/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 80238988,
-      "type": 1
+      "type": 1,
+      "id": "launchx"
     },
     {
       "name": "🄷🅆 LingUp",
@@ -323,7 +390,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/f0/df/ed/f0dfed29-81fb-5821-1366-c0905f6c9b77/AppIcon-1x_U007emarketing-0-11-0-85-220-0.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 104510477,
-      "type": 1
+      "type": 1,
+      "id": "lingup"
     },
     {
       "name": "Lingvist",
@@ -337,7 +405,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/d4/f6/e8/d4f6e8be-f377-1fa0-2c4f-8b5affe4e936/AppIcon-0-0-1x_U007epad-0-11-0-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 35908764,
-      "type": 1
+      "type": 1,
+      "id": "lingvist"
     },
     {
       "name": "🄷🅆 MiPlayer",
@@ -351,7 +420,23 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e4/a0/8a/e4a08aa4-82ba-769a-ce44-a393531831ae/AppIcon-1x_U007epad-0-1-85-220-0.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 44087707,
-      "type": 1
+      "type": 1,
+      "id": "miplayer"
+    },
+    {
+      "name": "miplayer",
+      "bundleIdentifier": "com.miplayerapp.www",
+      "developerName": "ResourcePlanet",
+      "version": "2.1.0",
+      "versionDate": "2026-11-20T08:55:27+00:00",
+      "versionDescription": "#MiPlayer #视频解析 #嗅探下载\n商店地址：appstore",
+      "downloadURL": "https://gh-proxy.com/https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/miplayer_pro_com.miplayerapp.www_2.1.0.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e4/a0/8a/e4a08aa4-82ba-769a-ce44-a393531831ae/AppIcon-1x_U007epad-0-1-85-220-0.png/512x512bb.jpg",
+      "tintColor": "007AFF",
+      "size": 38222530,
+      "type": 1,
+      "id": "miplayer_pro"
     },
     {
       "name": "🄷🅆 MiraPlay",
@@ -365,7 +450,8 @@
       "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.gendago.catpaw.png",
       "tintColor": "007AFF",
       "size": 72404515,
-      "type": 1
+      "type": 1,
+      "id": "miraplay"
     },
     {
       "name": "🄷🅆 NeoServer",
@@ -379,7 +465,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/99/41/c4/9941c4b4-2f6d-a27f-f5be-938c4ff8950c/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 27489200,
-      "type": 1
+      "type": 1,
+      "id": "neoserver"
     },
     {
       "name": "Netflix ✨✨GeNiUs@FFipa",
@@ -393,7 +480,8 @@
       "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.chengzu.book.png",
       "tintColor": "007AFF",
       "size": 35518319,
-      "type": 1
+      "type": 1,
+      "id": "netflix_genius_ffipa"
     },
     {
       "name": "NFCTools",
@@ -407,7 +495,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/3f/bb/07/3fbb07ae-3d76-8edf-8884-860f322567bf/AppIcon-0-0-1x_U007emarketing-0-4-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 4157153,
-      "type": 1
+      "type": 1,
+      "id": "nfctools"
     },
     {
       "name": "One-1021",
@@ -421,7 +510,8 @@
       "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.ios151.one.png",
       "tintColor": "007AFF",
       "size": 950448,
-      "type": 1
+      "type": 1,
+      "id": "one_1021"
     },
     {
       "name": "PhotoLab",
@@ -435,7 +525,8 @@
       "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.photo.png",
       "tintColor": "007AFF",
       "size": 116778106,
-      "type": 1
+      "type": 1,
+      "id": "photolab"
     },
     {
       "name": "Picsew",
@@ -449,7 +540,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a7/79/05/a7790535-af8f-e78e-1c0f-c9836af852f2/AppIcon-0-0-1x_U007epad-0-1-0-85-220.jpeg/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 48855665,
-      "type": 1
+      "type": 1,
+      "id": "picsew"
     },
     {
       "name": "Proxyman",
@@ -463,7 +555,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/15/b1/b6/15b1b674-6e16-0d1d-b341-6813d38c5e6e/AppIcon-0-0-1x_U007epad-0-1-sRGB-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 46912915,
-      "type": 1
+      "type": 1,
+      "id": "proxyman"
     },
     {
       "name": "Rex",
@@ -477,7 +570,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d5/7c/dd/d57cdd13-521b-a318-cd21-f490be10f5df/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 94369817,
-      "type": 1
+      "type": 1,
+      "id": "rex_pro"
     },
     {
       "name": "🄷🅆 rPlayer",
@@ -491,7 +585,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/da/91/9d/da919d5c-e50d-0420-5ac1-20e69ff4cdb7/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 62303206,
-      "type": 1
+      "type": 1,
+      "id": "rplayer"
     },
     {
       "name": "Scrolla",
@@ -505,7 +600,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f5/c4/1b/f5c41b84-0c3e-2658-1e23-443604e94350/AppIcon-0-0-1x_U007epad-0-1-sRGB-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 18677914,
-      "type": 1
+      "type": 1,
+      "id": "scrolla"
     },
     {
       "name": "SimplyPiano",
@@ -519,7 +615,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c0/1c/36/c01c36bf-5f35-9c1a-e302-c22578348e92/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 144222830,
-      "type": 1
+      "type": 1,
+      "id": "simplypiano"
     },
     {
       "name": "🄷🅆 Teleprompter",
@@ -533,7 +630,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/71/74/d8/7174d8d6-5e90-9a21-7f79-0ff778af972f/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 50101545,
-      "type": 1
+      "type": 1,
+      "id": "teleprompter"
     },
     {
       "name": "🄷🅆 Textastic",
@@ -547,7 +645,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/38/e0/bb/38e0bb28-0527-6980-c6ce-16279645b7f3/Textastic_App_Icon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 14970361,
-      "type": 1
+      "type": 1,
+      "id": "textastic"
     },
     {
       "name": "🄷🅆 Uplens",
@@ -561,7 +660,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/bb/3f/e6/bb3fe68c-e5c0-15e0-cb97-ae0e97d4adaa/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 175141011,
-      "type": 1
+      "type": 1,
+      "id": "uplens"
     },
     {
       "name": "🄷🅆 Varlens",
@@ -575,7 +675,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/5e/c4/e8/5ec4e8dd-9732-1400-f507-9b49c86d2ddc/AppIcon-0-0-1x_U007emarketing-0-0-0-8-0-0-GLES2_U002c0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 318389941,
-      "type": 1
+      "type": 1,
+      "id": "varlens"
     },
     {
       "name": "VDIT",
@@ -589,7 +690,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c0/4c/31/c04c3184-0c1a-1247-0b00-fec58baaa0aa/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 213003557,
-      "type": 1
+      "type": 1,
+      "id": "vdit"
     },
     {
       "name": "VidHub",
@@ -603,7 +705,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/31/9d/0e/319d0ebb-8a74-60e8-2816-f02fbab45aaa/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 104536621,
-      "type": 1
+      "type": 1,
+      "id": "vidhub"
     },
     {
       "name": "VlogNow",
@@ -617,7 +720,23 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/a2/a7/1e/a2a71e4b-0568-92e7-d9e5-0f0eb67c3d2e/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 455929212,
-      "type": 1
+      "type": 1,
+      "id": "vlognow"
+    },
+    {
+      "name": "Wloc虚拟定位",
+      "bundleIdentifier": "com.yu9191.wloc",
+      "developerName": "ResourcePlanet",
+      "version": "1.0.8",
+      "versionDate": "2026-11-20T08:55:27+00:00",
+      "versionDescription": "支持 Surge Egern Shadowrocket \n不支持 Loon",
+      "downloadURL": "https://gh-proxy.com/https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/wloc_-772f2b44_com.yu9191.wloc_1.0.8.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.yu9191.wloc.png",
+      "tintColor": "007AFF",
+      "size": 1685406,
+      "type": 1,
+      "id": "wloc虚拟定位_代理工具版"
     },
     {
       "name": "Wloc虚拟定位",
@@ -631,7 +750,23 @@
       "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.yu9191.wloc.png",
       "tintColor": "007AFF",
       "size": 1704075,
-      "type": 1
+      "type": 1,
+      "id": "wloc虚拟定位_自带隧道版"
+    },
+    {
+      "name": "YouTube",
+      "bundleIdentifier": "com.google.ios.youtube",
+      "developerName": "ResourcePlanet",
+      "version": "21.42.4",
+      "versionDate": "2026-11-20T08:55:27+00:00",
+      "versionDescription": "📺 YouTube 21.42.4\n最低系统要求 iOS 17.0\n❗️❗️注入\n • 120hz 录屏轨迹\n • YTPiP 1.12.15 画中画\n • YTHUD 2.7.0 解锁高画质，设置-视频偏好画质\n • YTLite 6.0 Cracked by Zarzel\n • Mute 1.4.1｜Quality 1.3.6｜Speed 1.7.3\n播放器界面显示画质/静音按钮，设置-视频覆盖-自行开启\n🟢支持 iOS 26/27 液态玻璃\n🟢支持三指长按禁用插件\n\n🐦 PoomSmart ✈️ Dan",
+      "downloadURL": "https://gh-proxy.com/https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/youtube_plus_-04635fc7_com.google.ios.youtube_21.42.4.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/cf/ba/d3/cfbad38b-4063-8c53-7905-955799cb51fa/logo_youtube_2024_q4_color-0-0-1x_U007emarketing-0-0-0-7-0-0-0-85-220.png/512x512bb.jpg",
+      "tintColor": "007AFF",
+      "size": 159070024,
+      "type": 1,
+      "id": "youtube_plus_巨魔商店"
     },
     {
       "name": "🄷🅆 Zeta",
@@ -645,7 +780,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/78/bb/d7/78bbd778-64ea-4047-1efc-e424b92bcdcb/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 18970309,
-      "type": 1
+      "type": 1,
+      "id": "zeta"
     },
     {
       "name": "塔台",
@@ -659,7 +795,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/12/ee/23/12ee2388-2521-4e72-4ee9-82e112bdc901/AppIcon-0-0-1x_U007epad-0-1-sRGB-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 16401600,
-      "type": 1
+      "type": 1,
+      "id": "塔台_61_巨魔商店"
     },
     {
       "name": "小决定",
@@ -673,7 +810,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/02/2d/fa/022dfa9f-9470-abbd-2fb4-9edb2f63804f/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 101915263,
-      "type": 1
+      "type": 1,
+      "id": "小决定"
     },
     {
       "name": "志定义水印",
@@ -687,7 +825,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5d/47/5a/5d475aa4-34ea-0937-9100-aaaf3a060753/AppIcon-0-0-1x_U007emarketing-0-9-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 53142548,
-      "type": 1
+      "type": 1,
+      "id": "志定义水印"
     },
     {
       "name": "🄷🅆 扫描全能王",
@@ -701,7 +840,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/73/72/6a/73726aca-b74b-19c3-8cbb-22dca2421814/AppIconLite-0-0-1x_U007ephone-0-6-0-0-sRGB-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 204285938,
-      "type": 1
+      "type": 1,
+      "id": "扫描全能王"
     },
     {
       "name": "摩行无忧",
@@ -715,7 +855,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/91/df/93/91df93a6-cba6-8b56-ac20-6ba96338e852/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 53883305,
-      "type": 1
+      "type": 1,
+      "id": "摩行无忧"
     },
     {
       "name": "摩途",
@@ -729,7 +870,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e3/30/a1/e330a17e-3ea5-1d50-abef-dc259e98a25e/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 81922627,
-      "type": 1
+      "type": 1,
+      "id": "摩途"
     },
     {
       "name": "每日英语听力",
@@ -743,7 +885,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a1/e8/a6/a1e8a65a-053e-5e78-cacf-f43a81002b41/app_icon_ting_en-0-0-1x_U007epad-0-1-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 117977322,
-      "type": 1
+      "type": 1,
+      "id": "每日英语听力"
     },
     {
       "name": "番茄小说",
@@ -757,7 +900,8 @@
       "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.dragon.read.png",
       "tintColor": "007AFF",
       "size": 304582923,
-      "type": 1
+      "type": 1,
+      "id": "番茄小说_净化_巨魔商店"
     },
     {
       "name": "素材神器Pro",
@@ -771,7 +915,8 @@
       "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_yh.MaterialProcessing.png",
       "tintColor": "007AFF",
       "size": 7949610,
-      "type": 1
+      "type": 1,
+      "id": "素材神器pro"
     },
     {
       "name": "练写字",
@@ -785,7 +930,8 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/07/5b/85/075b85d1-a0ac-fd73-f574-4b7129557fe1/AppIcon-0-0-1x_U007emarketing-0-8-0-sRGB-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 151632535,
-      "type": 1
+      "type": 1,
+      "id": "练写字"
     },
     {
       "name": "鉴黄放映机",
@@ -799,7 +945,8 @@
       "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.seku.jhyy.png",
       "tintColor": "007AFF",
       "size": 80164114,
-      "type": 1
+      "type": 1,
+      "id": "鉴黄放映机_ios宝藏"
     },
     {
       "name": "锁屏启动",
@@ -813,7 +960,23 @@
       "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bd/c5/ee/bdc5ee67-455f-3b4f-2402-38138d478ab5/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png/512x512bb.jpg",
       "tintColor": "007AFF",
       "size": 59665366,
-      "type": 1
+      "type": 1,
+      "id": "锁屏启动"
+    },
+    {
+      "name": "闲鱼",
+      "bundleIdentifier": "com.taobao.fleamarket",
+      "developerName": "ResourcePlanet",
+      "version": "7.28.50",
+      "versionDate": "2026-11-20T08:55:27+00:00",
+      "versionDescription": "🐟 闲鱼 7.28.50\n\n❗️❗️ 闲鱼助手 3.0.0\n • 去广告、自动擦亮商品\n • 开关位于“我的”界面右上角\n\n⛓️ 作者网站  🍀 作者源",
+      "downloadURL": "https://gh-proxy.com/https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/__-089b1d95_com.taobao.fleamarket_7.28.50.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.taobao.fleamarket.png",
+      "tintColor": "007AFF",
+      "size": 166388724,
+      "type": 1,
+      "id": "闲鱼_助手_巨魔商店"
     }
   ],
   "iconURL": "https://raw.githubusercontent.com/leafshow/esign-tmy-sources/main/assets/icons/source.png",
