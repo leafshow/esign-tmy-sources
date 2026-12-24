@@ -44,7 +44,7 @@
       "developerName": "",
       "localizedDescription": "",
       "versionDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.g8row.photosbackup",
       "updateSource": {
         "type": "github-release",
         "url": "https://github.com/g8row/PhotosBackup/releases",
@@ -61,7 +61,7 @@
       "developerName": "surrel14",
       "localizedDescription": "RedditDeluxe：官方 Reddit 客户端自动注入增强 tweak（RedditFilter 可复现构建），随 Reddit 官方版本同步更新",
       "versionDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.reddit.Reddit",
       "updateSource": {
         "type": "github-release",
         "url": "https://github.com/surrel14/RedditFilter/releases",
@@ -97,7 +97,7 @@
       "developerName": "",
       "localizedDescription": "",
       "versionDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.burbn.instagram",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ryukgram",
@@ -133,7 +133,7 @@
       "developerName": "Mak5er",
       "localizedDescription": "Apple Wallet 卡片皮肤与锁屏密码主题（iOS 27+）",
       "versionDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.mak5er.aircard",
       "updateSource": {
         "type": "github-release",
         "url": "https://github.com/Mak5er/AirCard-iOS/releases",
@@ -151,7 +151,7 @@
       "developerName": "bggRGjQaUbCoE",
       "localizedDescription": "PiliPlus：第三方 Bilibili 客户端（Flutter），无广告，界面简洁，支持播放增强",
       "versionDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.example.piliplus",
       "updateSource": {
         "type": "github-release",
         "url": "https://github.com/bggRGjQaUbCoE/PiliPlus/releases",
@@ -186,7 +186,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.dream.6MinEnglish",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -203,7 +203,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.miniclip.8ballpoolmult",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -220,7 +220,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.mak5er.aircard",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -237,7 +237,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.pxx917144686.App",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -254,7 +254,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.wemagineai.citrus",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -271,7 +271,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.taobao.fleamarket",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -288,7 +288,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.ScarletWork.CounterFlame",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -306,7 +306,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.getfitoapp.fito",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -323,7 +323,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "kuka.ioskuka.gtavios",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -340,7 +340,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "kuka.ioskuka.gtavios",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -357,7 +357,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.abishkking.maleworkout",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -374,7 +374,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.husk.app",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -391,7 +391,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.iosdump.tpk",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -408,7 +408,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.gostraight.smallAccountBook",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -425,7 +425,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.ios151.insav",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -442,7 +442,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.launcherx",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -459,7 +459,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.lingup.app",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -476,7 +476,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "ee.keel24.Lingvist",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -493,7 +493,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.miplayerapp.www",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -510,7 +510,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.miplayerapp.www",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -527,7 +527,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.gendago.catpaw",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -544,7 +544,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.neo.NeoMan",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -561,7 +561,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.chengzu.book",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -578,7 +578,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.wakdev.wdnfc",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -595,7 +595,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.ios151.one",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -612,7 +612,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.photo",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -629,7 +629,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.sugarmo.ScrollClip",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -646,7 +646,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.nsproxy.NSProxy-iOS",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -663,7 +663,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "tv.rexnow.app",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -680,7 +680,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.wangyuehuan.vrtef",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -697,7 +697,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.yuchuncai.picsew",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -714,7 +714,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.joytunes.asla",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -731,7 +731,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "matekovacs.Teleprompter",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -748,7 +748,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.textasticapp.textastic-universal",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -765,7 +765,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "app.uplens",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -782,7 +782,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.auramarker.varlens",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -799,7 +799,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "me.imgbase.videoday",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -816,7 +816,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.mac.utility.media.hub",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -833,7 +833,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.frontrow.vlog",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -850,7 +850,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.yu9191.wloc",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -867,7 +867,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.yu9191.wloc",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -884,7 +884,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.google.ios.youtube",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -901,7 +901,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.wysdev.zeta",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -918,7 +918,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.jzb.tower",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -935,7 +935,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.nixwang.decision",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -952,7 +952,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "cs.zero.waterCamera",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -969,7 +969,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.intsig.CamScannerLite",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -986,7 +986,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.mochangxing",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -1003,7 +1003,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.motu.motumap",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -1020,7 +1020,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.eusoft.ting-en",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -1037,7 +1037,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.dragon.read",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -1054,7 +1054,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "yh.MaterialProcessing",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -1071,7 +1071,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "net.cndict.zitie",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -1088,7 +1088,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.seku.jhyy",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -1105,7 +1105,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.6X.LockLauncher",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
@@ -1122,7 +1122,7 @@
       "tintColor": "007AFF",
       "developerName": "ResourcePlanet",
       "localizedDescription": "",
-      "bundleIdentifier": "",
+      "bundleIdentifier": "com.taobao.fleamarket",
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
