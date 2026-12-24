@@ -294,9 +294,10 @@
         "channel": "https://t.me/ResourcePlanet",
         "filenamePattern": "(?i)^CS2手游_.*_自瞄绘制皮肤解锁等\\.ipa$",
         "versionPattern": "(\\d+(?:[._]\\d+)+)",
-        "limit": 150
+        "limit": 400
       },
-      "enabled": true
+      "enabled": true,
+      "timeoutMinutes": 40
     },
     {
       "id": "fito",
@@ -583,7 +584,7 @@
         "channel": "https://t.me/ResourcePlanet",
         "filenamePattern": "(?i)^NFCTools_.*_𝑌𝑄𝐶\\.ipa$",
         "versionPattern": "(\\d+(?:[._]\\d+)+)",
-        "limit": 150
+        "limit": 400
       },
       "enabled": true
     },

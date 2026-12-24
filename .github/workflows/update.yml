@@ -26,8 +26,13 @@ jobs:
           MATRIX=$(python3 -c "
           import json
           cfg = json.load(open('scripts/apps.config.json'))
-          ids = [a.get('id') for a in cfg.get('apps', []) if a.get('enabled') is not False and a.get('id')]
-          print(json.dumps({'app': ids}))
+          apps = [a for a in cfg.get('apps', []) if a.get('enabled') is not False and a.get('id')]
+          m = {'app': [a['id'] for a in apps]}
+          # 仅大包 App 放宽超时（配置项 timeoutMinutes）；未列的 App 用下方默认值
+          inc = [{'app': a['id'], 'timeout': int(a['timeoutMinutes'])} for a in apps if a.get('timeoutMinutes')]
+          if inc:
+              m['include'] = inc
+          print(json.dumps(m, ensure_ascii=False))
           ")
           echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
 
@@ -40,7 +45,7 @@ jobs:
       max-parallel: 4
       matrix: ${{ fromJson(needs.prepare.outputs.matrix) }}
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: ${{ matrix.timeout || 10 }}
     steps:
       - uses: actions/checkout@v7
 
@@ -71,7 +76,8 @@ jobs:
         with:
           name: entry-${{ matrix.app }}
           path: out/
-          if-no-files-found: error
+          # 同步步骤已失败时 out/ 可能为空，publish 会按缺片段回落旧条目
+          if-no-files-found: ignore
 
   # 3) 汇总发布：合并全部片段重建 app.json 并提交
   #    if: always() —— 即使个别 App 失败也照常发布（build.py --merge 会回落旧条目）
