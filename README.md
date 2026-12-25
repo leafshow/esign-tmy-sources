@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 ## 最近更新
 
 <!-- changelog:start -->
-### 2026-12-25 05:04 · schedule
+### 2026-12-25 09:10 · workflow_dispatch
 
 | App | 结果 | 版本 |
 |---|---|---|
@@ -34,7 +34,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | PhotosBackup | ✅ 无更新 | 0.4.1 |
 | RedditDeluxe | ✅ 无更新 | 2026.40.0 |
 | YouTubePlus | ✅ 无更新 | 21.51.1_6.0.3 |
-| RyukGram | ✅ 无更新 | 2.1.0 |
+| RyukGram | 🔄 已更新 | 2.1.0 → 2.2.0 |
 | SoundCloud | ✅ 无更新 | 8.85.0_NexaSCb5 |
 | AirCard | ✅ 无更新 | 1.3.2 |
 | PiliPlus | ✅ 无更新 | 2.2.1 |
@@ -96,7 +96,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | 锁屏启动 | ✅ 无更新 | 2.1.7 |
 | 闲鱼 | ✅ 无更新 | 7.28.50 |
 
-共 65 个 App：更新 0 · 无更新 65 · 失败 0 · 缺片段 0
+共 65 个 App：更新 1 · 无更新 64 · 失败 0 · 缺片段 0
 
 **[完整更新日志 →](CHANGELOG.md)**
 <!-- changelog:end -->
