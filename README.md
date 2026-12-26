@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 ## 最近更新
 
 <!-- changelog:start -->
-### 2026-12-26 18:09 · workflow_dispatch
+### 2026-12-26 21:09 · workflow_dispatch
 
 | App | 结果 | 版本 |
 |---|---|---|
@@ -37,7 +37,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | RyukGram | ✅ 无更新 | 2.2.0 |
 | SoundCloud | ✅ 无更新 | 8.85.0_NexaSCb5 |
 | AirCard | ✅ 无更新 | 1.3.2 |
-| PiliPlus | ✅ 无更新 | 2.2.1 |
+| PiliPlus | 🔄 已更新 | 2.2.1 → 2.2.2-pre |
 | Spotify | ✅ 无更新 | 9.2.2 |
 | 6分钟英语 | ✅ 无更新 | 5.6.6 |
 | 8 Ball Pool Crack | ✅ 无更新 | 56.31.1 |
@@ -96,7 +96,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | 锁屏启动 | ⚠️ 同步失败（回落旧版本）（频道中未找到匹配的 .ipa 文件） | 2.1.7 |
 | 闲鱼 | ✅ 无更新 | 7.28.50 |
 
-共 65 个 App：更新 0 · 无更新 64 · 失败 1 · 缺片段 0
+共 65 个 App：更新 1 · 无更新 63 · 失败 1 · 缺片段 0
 
 **[完整更新日志 →](CHANGELOG.md)**
 <!-- changelog:end -->
