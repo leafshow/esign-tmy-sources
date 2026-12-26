@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 ## 最近更新
 
 <!-- changelog:start -->
-### 2026-12-26 01:03 · schedule
+### 2026-12-26 09:09 · workflow_dispatch
 
 | App | 结果 | 版本 |
 |---|---|---|
@@ -93,10 +93,10 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | 素材神器Pro | ✅ 无更新 | 1.2 |
 | 练写字 | ✅ 无更新 | 4.0.1 |
 | 鉴黄放映机 | ✅ 无更新 | 1.4.11 |
-| 锁屏启动 | ✅ 无更新 | 2.1.7 |
+| 锁屏启动 | ⚠️ 同步失败（回落旧版本）（频道中未找到匹配的 .ipa 文件） | 2.1.7 |
 | 闲鱼 | ✅ 无更新 | 7.28.50 |
 
-共 65 个 App：更新 0 · 无更新 65 · 失败 0 · 缺片段 0
+共 65 个 App：更新 0 · 无更新 64 · 失败 1 · 缺片段 0
 
 **[完整更新日志 →](CHANGELOG.md)**
 <!-- changelog:end -->
