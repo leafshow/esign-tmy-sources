@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 ## 最近更新
 
 <!-- changelog:start -->
-### 2026-12-27 15:09 · workflow_dispatch
+### 2026-12-27 18:09 · workflow_dispatch
 
 | App | 结果 | 版本 |
 |---|---|---|
@@ -38,7 +38,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | SoundCloud | ✅ 无更新 | 8.85.0_NexaSCb5 |
 | AirCard | ✅ 无更新 | 1.3.2 |
 | PiliPlus | ✅ 无更新 | 2.2.2-pre |
-| Spotify | ⚠️ 同步失败（回落旧版本）（503 Server Error: Backend.max_conn reached for url: https://raw.githubusercontent.com/SideloadLabs/SideloasLabs-AltSource/refs/heads/main/apps.json） | 9.2.2 |
+| Spotify | ✅ 无更新 | 9.2.2 |
 | 6分钟英语 | ✅ 无更新 | 5.6.6 |
 | 8 Ball Pool Crack | ✅ 无更新 | 56.31.1 |
 | AirCard汉化 | ✅ 无更新 | 1.3.2 |
@@ -96,7 +96,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | 锁屏启动 | ⚠️ 同步失败（回落旧版本）（频道中未找到匹配的 .ipa 文件） | 2.1.7 |
 | 闲鱼 | ✅ 无更新 | 7.28.50 |
 
-共 65 个 App：更新 0 · 无更新 63 · 失败 2 · 缺片段 0
+共 65 个 App：更新 0 · 无更新 64 · 失败 1 · 缺片段 0
 
 **[完整更新日志 →](CHANGELOG.md)**
 <!-- changelog:end -->
