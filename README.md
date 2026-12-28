@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 ## 最近更新
 
 <!-- changelog:start -->
-### 2026-12-28 15:44 · schedule
+### 2026-12-28 18:08 · workflow_dispatch
 
 | App | 结果 | 版本 |
 |---|---|---|
