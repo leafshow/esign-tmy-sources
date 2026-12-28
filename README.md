@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 ## 最近更新
 
 <!-- changelog:start -->
-### 2026-12-28 18:08 · workflow_dispatch
+### 2026-12-28 21:09 · workflow_dispatch
 
 | App | 结果 | 版本 |
 |---|---|---|
@@ -66,7 +66,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | One-1021 | ✅ 无更新 | 20261120 |
 | PhotoLab | ✅ 无更新 | 3.12.127 |
 | Picsew | ✅ 无更新 | 3.20.2 |
-| Proxyman | ✅ 无更新 | 26.1.0 |
+| Proxyman | ⚠️ 同步失败（回落旧版本）（频道中未找到匹配的 .ipa 文件） | 26.1.0 |
 | Rex | ✅ 无更新 | 1.0.0 |
 | 🄷🅆 rPlayer | ✅ 无更新 | 8.1.2 |
 | Scrolla | ✅ 无更新 | 1.0.7 |
@@ -96,7 +96,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | 锁屏启动 | ⚠️ 同步失败（回落旧版本）（频道中未找到匹配的 .ipa 文件） | 2.1.7 |
 | 闲鱼 | ✅ 无更新 | 7.28.50 |
 
-共 65 个 App：更新 0 · 无更新 64 · 失败 1 · 缺片段 0
+共 65 个 App：更新 0 · 无更新 63 · 失败 2 · 缺片段 0
 
 **[完整更新日志 →](CHANGELOG.md)**
 <!-- changelog:end -->
