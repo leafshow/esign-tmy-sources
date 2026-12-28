@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 ## 最近更新
 
 <!-- changelog:start -->
-### 2026-12-29 00:09 · workflow_dispatch
+### 2026-12-29 04:35 · schedule
 
 | App | 结果 | 版本 |
 |---|---|---|
@@ -75,7 +75,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | 🄷🅆 Textastic | ✅ 无更新 | 10.9.9 |
 | 🄷🅆 Uplens | ✅ 无更新 | 4.3.2 |
 | 🄷🅆 Varlens | ✅ 无更新 | 8.4.1 |
-| VDIT | ✅ 无更新 | 4.3.0 |
+| VDIT | ⚠️ 同步失败（回落旧版本）（频道中未找到匹配的 .ipa 文件） | 4.3.0 |
 | VidHub | ✅ 无更新 | 3.0.8 |
 | VlogNow | ✅ 无更新 | 2.19.0 |
 | Wloc虚拟定位 | ✅ 无更新 | 1.0.8 |
@@ -96,7 +96,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | 锁屏启动 | ⚠️ 同步失败（回落旧版本）（频道中未找到匹配的 .ipa 文件） | 2.1.7 |
 | 闲鱼 | ✅ 无更新 | 7.28.50 |
 
-共 65 个 App：更新 0 · 无更新 63 · 失败 2 · 缺片段 0
+共 65 个 App：更新 0 · 无更新 62 · 失败 3 · 缺片段 0
 
 **[完整更新日志 →](CHANGELOG.md)**
 <!-- changelog:end -->
