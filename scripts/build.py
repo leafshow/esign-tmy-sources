@@ -1318,9 +1318,15 @@ def cmd_telegram_all(frag_dir):
             except Exception as exc:
                 entry, err = refresh_static_fields(existing, app_cfg), str(exc)
                 log(app_id, f"失败: {exc}")
+            if isinstance(entry, dict):
+                entry = refresh_static_fields(entry, app_cfg)
             if err:
                 failed.append(app_id)
             frag_path = frag_dir / f"{app_id}.json"
+            # 无更新时片段仍写回旧条目，publish 才能按 unchanged 统计，
+            # 而不是把 entry=None 误判成同步失败。
+            if entry is None and err is None and isinstance(existing, dict):
+                entry = refresh_static_fields(existing, app_cfg)
             save_json(frag_path, {
                 "id": app_id,
                 "entry": entry if isinstance(entry, dict) else None,
