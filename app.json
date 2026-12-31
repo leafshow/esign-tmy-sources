@@ -274,21 +274,6 @@
       "id": "gta_v_优化增强"
     },
     {
-      "name": "GTA V",
-      "bundleIdentifier": "kuka.ioskuka.gtavios",
-      "developerName": "ResourcePlanet",
-      "version": "6.2.1",
-      "versionDate": "2026-11-20T08:55:27+00:00",
-      "versionDescription": "☺️GTA V  6.2.1\n\n✅支持中文剧情模式等\n✅优化增加在线下载等，资源包下载 资源包下载2\n✅在线Mod下载加载\n✅根据kevinerikjs开源制作优化\n✅内置所有作弊功能，无敌秒杀刷车武器都有\n✅模组使用教程，里面包含所有GTA所有模组文件，有部分模组不支持iOS，后续会优化筛选掉不支持的\n✅巨魔或者 证书签名安装软件\n\n🏷️#GTAV #游戏\n\n❇️ 资源频道               💬交流群组",
-      "downloadURL": "https://gh-proxy.com/https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/gta_v_-a0d3a965_kuka.ioskuka.gtavios_6.2.1.ipa",
-      "localizedDescription": "",
-      "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_kuka.ioskuka.gtavios.png",
-      "tintColor": "007AFF",
-      "size": 85215950,
-      "type": 1,
-      "id": "gta_v_优化版本"
-    },
-    {
       "name": "🄷🅆 Home workouts",
       "bundleIdentifier": "com.abishkking.maleworkout",
       "developerName": "ResourcePlanet",
@@ -422,21 +407,6 @@
       "size": 44087707,
       "type": 1,
       "id": "miplayer"
-    },
-    {
-      "name": "miplayer",
-      "bundleIdentifier": "com.miplayerapp.www",
-      "developerName": "ResourcePlanet",
-      "version": "2.1.0",
-      "versionDate": "2026-11-20T08:55:27+00:00",
-      "versionDescription": "#MiPlayer #视频解析 #嗅探下载\n商店地址：appstore",
-      "downloadURL": "https://gh-proxy.com/https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/miplayer_pro_com.miplayerapp.www_2.1.0.ipa",
-      "localizedDescription": "",
-      "iconURL": "https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/e4/a0/8a/e4a08aa4-82ba-769a-ce44-a393531831ae/AppIcon-1x_U007epad-0-1-85-220-0.png/512x512bb.jpg",
-      "tintColor": "007AFF",
-      "size": 38222530,
-      "type": 1,
-      "id": "miplayer_pro"
     },
     {
       "name": "🄷🅆 MiraPlay",
@@ -739,21 +709,6 @@
       "id": "wloc虚拟定位_代理工具版"
     },
     {
-      "name": "Wloc虚拟定位",
-      "bundleIdentifier": "com.yu9191.wloc",
-      "developerName": "ResourcePlanet",
-      "version": "1.0.8",
-      "versionDate": "2026-11-20T08:55:27+00:00",
-      "versionDescription": "需要 🍎 iOS 27 系统\n\n🗺️ Wloc 隧道版\n以 Wloc 自身为 VPN 隧道，无需跳转 localdevvpn\n🔌 无需 Wi-Fi，数据也可虚拟定位\n🆕 1.0.8\n • 可搜索境外地点\n搜索框右边新增地球按钮，点亮后即可搜索国外地点——国内地图数据搜不到国外，这个走的是另一套全球地图。关掉地球仍是原来的国内搜索。\n • 中文也能搜\n输入中文会自动翻译成英文再搜（国外地图大多没收录中文名，直接搜常搜不到）。常见地标中英文都能搜到。\n • 首次中文搜索需下载语言包\n第一次用中文搜境外时，系统会弹窗让你下载「简体中文→英文」翻译包（用的是苹果系统自带的设备端翻译）。点同意下载一次即可，之后完全离线、很快，不再弹（以前下载过不会显示）\n\n更多说明请查看 🗺️ Wloc 频道",
-      "downloadURL": "https://gh-proxy.com/https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/wloc_-b15914ae_com.yu9191.wloc_1.0.8.ipa",
-      "localizedDescription": "",
-      "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.yu9191.wloc.png",
-      "tintColor": "007AFF",
-      "size": 1704075,
-      "type": 1,
-      "id": "wloc虚拟定位_自带隧道版"
-    },
-    {
       "name": "YouTube",
       "bundleIdentifier": "com.google.ios.youtube",
       "developerName": "ResourcePlanet",
@@ -962,21 +917,6 @@
       "size": 59665366,
       "type": 1,
       "id": "锁屏启动"
-    },
-    {
-      "name": "闲鱼",
-      "bundleIdentifier": "com.taobao.fleamarket",
-      "developerName": "ResourcePlanet",
-      "version": "7.28.50",
-      "versionDate": "2026-11-20T08:55:27+00:00",
-      "versionDescription": "🐟 闲鱼 7.28.50\n\n❗️❗️ 闲鱼助手 3.0.0\n • 去广告、自动擦亮商品\n • 开关位于“我的”界面右上角\n\n⛓️ 作者网站  🍀 作者源",
-      "downloadURL": "https://gh-proxy.com/https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/__-089b1d95_com.taobao.fleamarket_7.28.50.ipa",
-      "localizedDescription": "",
-      "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.taobao.fleamarket.png",
-      "tintColor": "007AFF",
-      "size": 166388724,
-      "type": 1,
-      "id": "闲鱼_助手_巨魔商店"
     }
   ],
   "iconURL": "https://raw.githubusercontent.com/leafshow/esign-tmy-sources/main/assets/icons/source.png",
