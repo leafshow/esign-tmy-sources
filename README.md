@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 ## 最近更新
 
 <!-- changelog:start -->
-### 2027-01-01 03:57 · workflow_dispatch
+### 2027-01-01 06:28 · workflow_dispatch
 
 | App | 结果 | 版本 |
 |---|---|---|
@@ -34,25 +34,26 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | PhotosBackup | ✅ 无更新 | 0.4.1 |
 | RedditDeluxe | ✅ 无更新 | 2026.40.0 |
 | YouTubePlus | ✅ 无更新 | 21.51.1_6.0.3 |
-| RyukGram | 🔄 已更新 | 2.2.0 → 2.2.0 |
-| SoundCloud | 🔄 已更新 | 8.85.0_NexaSCb5 → 8.85.0_NexaSCb5 |
+| RyukGram | ✅ 无更新 | 2.2.0 |
+| SoundCloud | ✅ 无更新 | 8.85.0_NexaSCb5 |
 | AirCard | ✅ 无更新 | 1.3.2 |
 | PiliPlus | ✅ 无更新 | 2.2.2-pre3 |
 | Spotify | ✅ 无更新 | 9.2.10 |
-| 6分钟英语 | 🔄 已更新 | 5.6.6 → 5.6.6 |
+| 6分钟英语 | ⚠️ 同步失败（回落旧版本）（422 Client Error: Unprocessable Entity for url: https://uploads.github.com/repos/leafshow/esign-tmy-sources/releases/450948582/assets?name=6%E5%88%86%E9%92%9F%E8%8B%B1%E8%AF%AD_5.6.6_YQC_9e373189.ipa） | 5.6.6 |
 | 8 Ball Pool Crack | 🔄 已更新 | 56.31.1 → 56.31.1 |
 | AirCard汉化 | 🔄 已更新 | 1.3.2 → 1.3.2 |
 | APP | 🔄 已更新 | 2.6.6 → 2.6.6 |
 | 🄷🅆 Citrus | 🔄 已更新 | 2.6.1 → 2.6.1 |
 | com.taobao.fleamarket | 🔄 已更新 | 7.28.70 → 7.28.70 |
 | CS2手游 | ➖ 缺片段（回落旧版本） | 1.3.0.1 |
-| Fito | ➖ 缺片段（回落旧版本） | 3.30.0 |
-| GTA V | ➖ 缺片段（回落旧版本） | 6.5.2 |
-| 🄷🅆 Home workouts | ➖ 缺片段（回落旧版本） | 1.55.0 |
-| Husk | ➖ 缺片段（回落旧版本） | 2.0 |
-| IconLib_图标下载 | ➖ 缺片段（回落旧版本） | 2.0 |
-| 🄷🅆 iCost | ➖ 缺片段（回落旧版本） | 4.7.1 |
-| INSAV瑟瑟 | ➖ 缺片段（回落旧版本） | 1.0.0 |
+| Fito | 🔄 已更新 | 3.30.0 → 3.30.0 |
+| GTA V | ⚠️ 同步失败（回落旧版本）（422 Client Error: Unprocessable Entity for url: https://uploads.github.com/repos/leafshow/esign-tmy-sources/releases/450948582/assets?name=GTA_V_6.5.2_%E4%BC%98%E5%8C%96%E5%A2%9E%E5%BC%BA_3971b249.ipa） | 6.5.2 |
+| GTA V | ⚠️ 同步失败（回落旧版本）（422 Client Error: Unprocessable Entity for url: https://uploads.github.com/repos/leafshow/esign-tmy-sources/releases/450948582/assets?name=GTA_V_6.2.1_%E4%BC%98%E5%8C%96%E7%89%88%E6%9C%AC_50e03910.ipa） | 6.5.2 |
+| 🄷🅆 Home workouts | 🔄 已更新 | 1.55.0 → 1.55.0 |
+| Husk | ⚠️ 同步失败（回落旧版本）（422 Client Error: Unprocessable Entity for url: https://uploads.github.com/repos/leafshow/esign-tmy-sources/releases/450948582/assets?name=Husk-2.0_%E7%A7%8B%E5%90%8D%E5%B1%B1_e8f77e2a.ipa） | 2.0 |
+| IconLib_图标下载 | ⚠️ 同步失败（回落旧版本）（422 Client Error: Unprocessable Entity for url: https://uploads.github.com/repos/leafshow/esign-tmy-sources/releases/450948582/assets?name=IconLib_%E5%9B%BE%E6%A0%87%E4%B8%8B%E8%BD%BD_2.0_f864f79f.ipa） | 2.0 |
+| 🄷🅆 iCost | 🔄 已更新 | 4.7.1 → 4.7.1 |
+| INSAV瑟瑟 | ⚠️ 同步失败（回落旧版本）（422 Client Error: Unprocessable Entity for url: https://uploads.github.com/repos/leafshow/esign-tmy-sources/releases/450948582/assets?name=INSAV%E7%91%9F%E7%91%9F_1.0.0_a328477f.ipa） | 1.0.0 |
 | LaunchX | ➖ 缺片段（回落旧版本） | 3.1.4 |
 | 🄷🅆 LingUp | ➖ 缺片段（回落旧版本） | 2.0.28 |
 | Lingvist | ➖ 缺片段（回落旧版本） | 2.65.5 |
@@ -93,7 +94,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | 锁屏启动 | ➖ 缺片段（回落旧版本） | 2.1.7 |
 | 闲鱼 | ➖ 缺片段（回落旧版本） | 7.28.50 |
 
-共 62 个 App：更新 8 · 无更新 7 · 失败 0 · 缺片段 47
+共 63 个 App：更新 8 · 无更新 9 · 失败 6 · 缺片段 40
 
 **[完整更新日志 →](CHANGELOG.md)**
 <!-- changelog:end -->
