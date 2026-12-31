@@ -1308,12 +1308,13 @@ def cmd_telegram_all(frag_dir):
             app_id = str(app_cfg.get("id") or app_cfg.get("name") or "unknown")
             existing = find_existing(app_cfg, existing_by_bid, existing_by_name, existing_by_id)
             try:
-                entry, err = process_tg_app(
+                entry = process_tg_app(
                     app_cfg, existing, persisted_tg_state,
                     channel_messages=messages,
                     channel=channel,
                     state_key=f"{channel}#{app_id}",
                 )
+                err = None
             except Exception as exc:
                 entry, err = refresh_static_fields(existing, app_cfg), str(exc)
                 log(app_id, f"失败: {exc}")
