@@ -652,7 +652,7 @@
         "channel": "https://t.me/ResourcePlanet",
         "filenamePattern": "(?i)^Proxyman_.*_𝑌𝑄𝐶\\.ipa$",
         "versionPattern": "(\\d+(?:[._]\\d+)+)",
-        "limit": 150
+        "limit": 400
       },
       "enabled": true
     },
@@ -805,7 +805,7 @@
         "channel": "https://t.me/ResourcePlanet",
         "filenamePattern": "(?i)^VDIT_.*_𝑌𝑄𝐶\\.ipa$",
         "versionPattern": "(\\d+(?:[._]\\d+)+)",
-        "limit": 150
+        "limit": 400
       },
       "enabled": true
     },
@@ -1111,7 +1111,7 @@
         "channel": "https://t.me/ResourcePlanet",
         "filenamePattern": "(?i)^锁屏启动_.*_𝑌𝑄𝐶\\.ipa$",
         "versionPattern": "(\\d+(?:[._]\\d+)+)",
-        "limit": 150
+        "limit": 400
       },
       "enabled": true
     },

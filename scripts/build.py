@@ -34,6 +34,7 @@ except ImportError:
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG_PATH = Path(__file__).resolve().parent / "apps.config.json"
 APP_JSON_PATH = ROOT / "app.json"
+TG_STATE_PATH = ROOT / "sync" / "tg_state.json"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import tg_monitor as tgm  # noqa: E402
@@ -713,20 +714,86 @@ def process_gh_release(app_cfg, existing):
     return build_entry(app_cfg, bid, meta, url, size)
 
 
-def process_tg_app(app_cfg, existing):
+def _tg_state_for_app(tg_state, app_id):
+    apps_state = tg_state.get("apps") if isinstance(tg_state, dict) else None
+    return apps_state.get(app_id) if isinstance(apps_state, dict) else None
+
+
+def _tg_state_update(tg_state, app_id, info, version, existing_version=""):
+    if not isinstance(tg_state, dict):
+        return
+    state = dict(_tg_state_for_app(tg_state, app_id) or {})
+    state.update({
+        "version": str(version or existing_version or state.get("version") or ""),
+        "file_name": str(info.get("file_name") or state.get("file_name") or ""),
+        "message_id": int(info.get("message_id") or state.get("message_id") or 0),
+        "last_message_id": max(
+            int(state.get("last_message_id") or 0),
+            int(info.get("message_id") or 0),
+        ),
+    })
+    merge_tg_app_state(tg_state, app_id, state)
+
+
+def _tg_cached_info(channel, state, messages=None):
+    """按缓存构造“未变化”的匹配信息，避免没有新消息时重新下载频道文件。"""
+    message_id = int((state or {}).get("message_id") or 0)
+    file_name = str((state or {}).get("file_name") or "")
+    if not file_name:
+        return None
+    if messages is not None:
+        for info in messages:
+            if int(info.get("message_id") or 0) == message_id or info.get("file_name") == file_name:
+                return info
+    return {
+        "file_name": file_name,
+        "size": 0,
+        "date": datetime.now(timezone.utc),
+        "caption": "",
+        "message": None,
+        "message_id": message_id,
+        "channel": channel,
+        "cached": True,
+    }
+
+
+def process_tg_app(app_cfg, existing, tg_state=None, channel_messages=None, channel=None, download_fn=None,
+                   state_key=None):
     tg_cfg = app_cfg["telegram"]
+    app_id = str(app_cfg.get("id") or app_cfg.get("name") or "")
+    state_key = str(state_key or app_id)
     bid = app_cfg.get("bundleIdentifier")
     if not bid and existing and existing.get("bundleIdentifier"):
         bid = existing["bundleIdentifier"]  # 首次解析后沿用旧条目的 bid；首次无旧条目则下载后再解析
     vp = tg_cfg.get("versionPattern")
-    info = tgm.find_latest_ipa(
-        channel=tg_cfg.get("channel", ""),
-        filename_pattern=tg_cfg.get("filenamePattern") or r"(?i)\.ipa$",
-        version_pattern=vp,  # 提供时在全部匹配中取版本号最大的（同轮多 iOS 基线发布）
-        limit=int(tg_cfg.get("limit") or 100),
-    )
+    channel = channel or tg_cfg.get("channel", "")
+    pattern = tg_cfg.get("filenamePattern") or r"(?i)\.ipa$"
+    limit = int(tg_cfg.get("limit") or 100)
+    state = _tg_state_for_app(tg_state, state_key)
+    min_id = int((state or {}).get("last_message_id") or 0)
+    cache_version = str((state or {}).get("version") or "")
+    cache_file = str((state or {}).get("file_name") or "")
+    if channel_messages is not None:
+        info = tgm.match_channel_ips(channel_messages, filename_pattern=pattern,
+                                     version_pattern=vp)
+        if info is None:
+            info = _tg_cached_info(channel, state, channel_messages)
+    else:
+        info = tgm.find_latest_ipa(channel=channel, filename_pattern=pattern,
+                                   version_pattern=vp, limit=limit, min_id=min_id, max_id=0)
+    if info is None and min_id and channel_messages is None:
+        log(app_cfg["id"], f"增量窗口无匹配，回退全量窗口 (min_id={min_id})")
+        info = tgm.find_latest_ipa(channel=channel, filename_pattern=pattern,
+                                   version_pattern=vp, limit=limit, min_id=0, max_id=0)
     if info is None:
         raise ValueError("频道中未找到匹配的 .ipa 文件")
+    cache_hit = bool(cache_version and cache_file
+                     and cache_version == str((existing or {}).get("version") or "")
+                     and cache_file == info.get("file_name"))
+    _tg_state_update(tg_state, state_key, info, cache_version or (existing or {}).get("version") or "")
+    if cache_hit:
+        log(app_cfg["id"], f"缓存命中，版本未变 (v{cache_version})")
+        return None
 
     m = re.search(vp, info["file_name"]) if vp else re.search(r"(\d+(?:\.\d+)+)", info["file_name"])
     version = m.group(1) if m else info["date"].strftime("%Y%m%d")
@@ -744,7 +811,12 @@ def process_tg_app(app_cfg, existing):
     tmpdir = tempfile.mkdtemp()
     try:
         log(app_cfg["id"], f"下载 {info['file_name']} 到临时目录")
-        downloaded = tgm.download_message_file(info, tmpdir)
+        if download_fn:
+            downloaded = download_fn(channel, info.get("message_id"), tmpdir)
+        elif info.get("cached") and not info.get("message"):
+            downloaded = tgm.download_message_by_id(channel, info.get("message_id"), tmpdir)
+        else:
+            downloaded = tgm.download_message_file(info, tmpdir)
         ipa_path = Path(downloaded)
         size = ipa_path.stat().st_size
         if not bid:  # TG 消息不含 bundleId，未配置时从 IPA 自动解析
@@ -766,6 +838,7 @@ def process_tg_app(app_cfg, existing):
         "iconURL": icon_url, "tintColor": "", "developerName": "", "localizedDescription": "",
     }
     log(app_cfg["id"], f"已转存 (v{version}, {size} bytes)")
+    _tg_state_update(tg_state, state_key, info, version, version)
     return build_entry(app_cfg, bid, meta, url, size)
 
 
@@ -808,6 +881,60 @@ def find_existing(app_cfg, existing_by_bid, existing_by_name, existing_by_id=Non
     return existing
 
 
+def load_tg_state(raw):
+    """读取 Telegram 增量缓存；兼容旧版按频道保存的 _tgState。"""
+    if not isinstance(raw, dict):
+        return {}
+    if isinstance(raw.get("apps"), dict) or isinstance(raw.get("channels"), dict):
+        result = {"apps": {str(k): dict(v) for k, v in (raw.get("apps") or {}).items() if isinstance(v, dict)}}
+        if isinstance(raw.get("channels"), dict):
+            result["channels"] = {str(k): dict(v) for k, v in raw["channels"].items() if isinstance(v, dict)}
+        return result
+    state = {}
+    for channel, item in raw.items():
+        if isinstance(item, dict):
+            state.setdefault("apps", {})[str(channel)] = dict(item)
+    return state
+
+
+def load_tg_state_file():
+    if not TG_STATE_PATH.exists():
+        return {}
+    try:
+        data = load_json(TG_STATE_PATH)
+    except (ValueError, OSError):
+        log("tg_state", "现有 tg_state.json 解析失败，忽略")
+        return {}
+    return load_tg_state(data) if isinstance(data, dict) else {}
+
+
+def save_tg_state(state):
+    if not isinstance(state, dict):
+        return
+    TG_STATE_PATH.parent.mkdir(parents=True, exist_ok=True)
+    save_json(TG_STATE_PATH, state)
+
+
+def merge_tg_app_state(base, app_id, state):
+    apps = base.setdefault("apps", {})
+    apps[str(app_id)] = dict(state)
+    return base
+
+
+def merge_tg_state(base, incoming):
+    """合并完整 Telegram 状态（apps + channels），供批量片段汇总使用。"""
+    if not isinstance(base, dict) or not isinstance(incoming, dict):
+        return base
+    incoming = load_tg_state(incoming)
+    for key, item in (incoming.get("apps") or {}).items():
+        merge_tg_app_state(base, key, item)
+    for key, item in (incoming.get("channels") or {}).items():
+        current = dict((base.get("channels") or {}).get(key) or {})
+        current.update(item or {})
+        base.setdefault("channels", {})[str(key)] = current
+    return base
+
+
 STATIC_FIELDS = ("name", "developerName", "localizedDescription", "iconURL", "tintColor", "versionDescription")
 
 
@@ -826,7 +953,7 @@ def refresh_static_fields(entry, app_cfg):
     return entry
 
 
-def process_one(app_cfg, existing, existing_by_bid):
+def process_one(app_cfg, existing, existing_by_bid, tg_state=None):
     """处理单个 App，返回 (entry, error)。
 
     entry 为本次最新条目；无更新或失败时回落 existing（可能为 None）。
@@ -841,7 +968,7 @@ def process_one(app_cfg, existing, existing_by_bid):
             else:
                 entry = process_json_app(app_cfg, existing_by_bid)
         elif app_cfg.get("telegram"):
-            entry = process_tg_app(app_cfg, existing)
+            entry = process_tg_app(app_cfg, existing, tg_state)
         else:
             raise ValueError("配置缺少 updateSource 或 telegram")
         return refresh_static_fields(entry if entry is not None else existing, app_cfg), None
@@ -931,6 +1058,8 @@ def judge_status(app_cfg, old, new, err):
     对比基于同样经过 refresh_static_fields 的新旧条目，config 静态字段变更不误报为更新。
     """
     old_r = refresh_static_fields(dict(old), app_cfg) if isinstance(old, dict) else None
+    if isinstance(old_r, dict):
+        old_r.pop("_tgState", None)
     old_v = (old_r or {}).get("version") or ""
     if not isinstance(new, dict):
         if err:
@@ -939,7 +1068,11 @@ def judge_status(app_cfg, old, new, err):
     if err:
         return "failed", old_v, old_v
     # 片段里 downloadURL 是裸 GitHub 链接，旧条目可能已被上一轮镜像化；对比前两边归一化，避免误报
-    norm = lambda d: {**d, "downloadURL": apply_download_mirror(d.get("downloadURL"))} if isinstance(d, dict) else d
+    def norm(d):
+        if not isinstance(d, dict):
+            return d
+        return {**{k: v for k, v in d.items() if k != "_tgState"},
+                "downloadURL": apply_download_mirror(d.get("downloadURL"))}
     changed = norm(new) != norm(old_r)
     return ("updated" if changed else "unchanged"), old_v, new.get("version") or ""
 
@@ -1051,13 +1184,21 @@ def main():
     global CFG
     CFG = load_json(CONFIG_PATH)
     existing_by_bid, existing_by_name, existing_by_id = load_existing_maps()
+    persisted_tg_state = load_tg_state_file()
 
     entries, failed = [], []
     rows = []
     for app_cfg in enabled_apps():
         app_id = app_cfg.get("id") or app_cfg.get("name") or "unknown"
         existing = find_existing(app_cfg, existing_by_bid, existing_by_name, existing_by_id)
-        entry, err = process_one(app_cfg, existing, existing_by_bid)
+        tg_state = {"apps": dict(persisted_tg_state.get("apps") or {})}
+        if isinstance(existing, dict):
+            for key, item in (load_tg_state(existing.get("_tgState")).get("apps") or {}).items():
+                tg_state["apps"][key] = dict(item)
+        entry, err = process_one(app_cfg, existing, existing_by_bid, tg_state)
+        if entry is not None and tg_state.get("apps"):
+            for key, item in tg_state["apps"].items():
+                merge_tg_app_state(persisted_tg_state, key, item)
         if err:
             failed.append(app_id)
         if isinstance(entry, dict):
@@ -1066,6 +1207,7 @@ def main():
         rows.append({"id": app_id, "name": app_cfg.get("name") or app_id, "status": status, "old_v": old_v, "new_v": new_v, "error": err})
 
     save_json(APP_JSON_PATH, render_source(entries))
+    save_tg_state(persisted_tg_state)
     log("summary", f"共 {len(entries)} 个 App，失败 {len(failed)}{': ' + ','.join(failed) if failed else ''}")
     write_summary(render_summary(rows))
     sys.exit(1 if failed else 0)
@@ -1110,14 +1252,84 @@ def cmd_only(app_id, fragment_path):
         raise SystemExit(f"未找到启用的 App 配置: {app_id}")
     existing_by_bid, existing_by_name, existing_by_id = load_existing_maps()
     existing = find_existing(candidates[0], existing_by_bid, existing_by_name, existing_by_id)
-    entry, err = process_one(candidates[0], existing, existing_by_bid)
+    tg_state = {}
+    if candidates[0].get("telegram"):
+        tg_state = load_tg_state_file()
+        if not tg_state and isinstance(existing, dict):
+            tg_state = load_tg_state(existing.get("_tgState"))
+    entry, err = process_one(candidates[0], existing, existing_by_bid, tg_state)
     if not isinstance(entry, dict):
         entry = None
     frag_path = Path(fragment_path)
     frag_path.parent.mkdir(parents=True, exist_ok=True)
-    save_json(frag_path, {"id": app_id, "entry": entry, "error": err})
+    payload = {"id": app_id, "entry": entry, "error": err}
+    if tg_state:
+        payload["tgState"] = tg_state
+    save_json(frag_path, payload)
     log("summary", f"[{app_id}] 片段已写出 -> {frag_path}" + (f" (错误: {err})" if err else ""))
     sys.exit(1 if err else 0)
+
+
+def cmd_telegram_all(frag_dir):
+    """批量同步所有 Telegram App：每个频道只扫描一次，按缓存游标增量检查。"""
+    global CFG
+    CFG = load_json(CONFIG_PATH)
+    existing_by_bid, existing_by_name, existing_by_id = load_existing_maps()
+    persisted_tg_state = load_tg_state_file()
+    tg_apps = [a for a in enabled_apps() if a.get("telegram")]
+    by_channel = {}
+    for app_cfg in tg_apps:
+        channel = (app_cfg.get("telegram") or {}).get("channel", "")
+        by_channel.setdefault(channel, []).append(app_cfg)
+
+    frag_dir = Path(frag_dir)
+    frag_dir.mkdir(parents=True, exist_ok=True)
+    failed = []
+    for channel, channel_apps in by_channel.items():
+        channel_state = ((persisted_tg_state.get("channels") or {}).get(channel) or {})
+        channel_seen = int(channel_state.get("last_message_id") or 0)
+        try:
+            if channel_seen:
+                # 只拉取频道游标之后的新消息；没有新消息时直接用缓存构造“未变化”。
+                messages = tgm.scan_channel_ips(channel, limit=400, min_id=channel_seen)
+            else:
+                messages = tgm.scan_channel_ips(channel, limit=400, min_id=0)
+        except Exception as exc:
+            messages = []
+            log("telegram", f"扫描频道失败 {channel}: {exc}")
+        if messages:
+            persisted_tg_state.setdefault("channels", {})[channel] = {
+                "last_message_id": max(
+                    channel_seen,
+                    max(int(m.get("message_id") or 0) for m in messages),
+                )
+            }
+        for app_cfg in channel_apps:
+            app_id = str(app_cfg.get("id") or app_cfg.get("name") or "unknown")
+            existing = find_existing(app_cfg, existing_by_bid, existing_by_name, existing_by_id)
+            try:
+                entry, err = process_tg_app(
+                    app_cfg, existing, persisted_tg_state,
+                    channel_messages=messages,
+                    channel=channel,
+                    state_key=f"{channel}#{app_id}",
+                )
+            except Exception as exc:
+                entry, err = refresh_static_fields(existing, app_cfg), str(exc)
+                log(app_id, f"失败: {exc}")
+            if err:
+                failed.append(app_id)
+            frag_path = frag_dir / f"{app_id}.json"
+            save_json(frag_path, {
+                "id": app_id,
+                "entry": entry if isinstance(entry, dict) else None,
+                "error": err,
+                "tgState": persisted_tg_state,
+            })
+    save_tg_state(persisted_tg_state)
+    log("summary", f"Telegram 批量完成：{len(tg_apps)} 个 App，失败 {len(failed)}"
+                   f"{': ' + ','.join(failed) if failed else ''}")
+    sys.exit(1 if failed else 0)
 
 
 def cmd_merge(frag_dir):
@@ -1129,6 +1341,7 @@ def cmd_merge(frag_dir):
     global CFG
     CFG = load_json(CONFIG_PATH)
     existing_by_bid, existing_by_name, existing_by_id = load_existing_maps()
+    persisted_tg_state = load_tg_state_file()
     frag_dir = Path(frag_dir)
     covered_existing = set()
 
@@ -1144,10 +1357,21 @@ def cmd_merge(frag_dir):
             except (ValueError, OSError):
                 frag = None
         entry = frag.get("entry") if isinstance(frag, dict) else None
+        if isinstance(frag, dict) and isinstance(frag.get("tgState"), dict):
+            merge_tg_state(persisted_tg_state, frag.get("tgState"))
         if isinstance(entry, dict):
+            existing = find_existing(app_cfg, existing_by_bid, existing_by_name, existing_by_id)
+            old_state = ((load_tg_state(existing.get("_tgState")).get("apps") or {}).get(app_id)
+                         if isinstance(existing, dict) else None)
+            new_state = ((load_tg_state(frag.get("tgState")).get("apps") or {}).get(app_id)
+                         if isinstance(frag, dict) else None)
+            if old_state or new_state:
+                merged_state = dict(old_state or {})
+                merged_state.update(new_state or {})
+                merge_tg_app_state(persisted_tg_state, app_id, merged_state)
+            entry.pop("_tgState", None)
             # 片段外层带 config id；写入 entry 使 dedupe 能区分同 bundleId 的不同变体
             entry.setdefault("id", app_id)
-            existing = find_existing(app_cfg, existing_by_bid, existing_by_name, existing_by_id)
             # 频道里的包体可能不是最新版；禁止低版本覆盖已发布的高版本。
             # 仅当 existing 与当前配置是同一 id（或 existing 无 id）时才可比，
             # 否则同 bundleId 的其它变体会被当成基线，导致新变体被对方的旧条目吞掉。
@@ -1165,6 +1389,7 @@ def cmd_merge(frag_dir):
                     same_identity = bool(ex_name and new_name and ex_name == new_name)
             if same_identity and _version_key(entry.get("version")) < _version_key(existing.get("version")):
                 entry = refresh_static_fields(existing, app_cfg)
+                entry.pop("_tgState", None)
                 log("merge", f"[{app_id}] 源版本 {entry.get('version') or '?'} 低于已发布 {existing.get('version') or '?'}，保留旧条目")
             entries.append(entry)
             frag_error = frag.get("error") if isinstance(frag, dict) else None
@@ -1178,6 +1403,13 @@ def cmd_merge(frag_dir):
             log("merge", f"[{app_id}] 片段无可用条目 (error: {error})，回落旧条目")
         existing = find_existing(app_cfg, existing_by_bid, existing_by_name, existing_by_id)
         if isinstance(existing, dict):
+            old_state = ((load_tg_state(existing.get("_tgState")).get("apps") or {}).get(app_id))
+            new_state = ((load_tg_state(frag.get("tgState")).get("apps") or {}).get(app_id)
+                         if isinstance(frag, dict) else None)
+            if old_state or new_state:
+                merged_state = dict(old_state or {})
+                merged_state.update(new_state or {})
+                merge_tg_app_state(persisted_tg_state, app_id, merged_state)
             bid = str(existing.get("bundleIdentifier") or "").strip()
             name = str(existing.get("name") or "").strip()
             existing_key = ("bid", bid) if bid else ("name", name)
@@ -1200,6 +1432,7 @@ def cmd_merge(frag_dir):
             rows.append({"id": app_id, "name": app_cfg.get("name") or app_id, "status": "absent", "old_v": "", "new_v": "", "error": error})
 
     save_json(APP_JSON_PATH, render_source(entries))
+    save_tg_state(persisted_tg_state)
     backfill_bundle_ids(entries)
     cleanup_legacy_assets()
     log("summary", f"共 {len(entries)} 个 App；同步失败 {len(failed)}{': ' + ','.join(failed) if failed else ''}"
@@ -1214,10 +1447,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="构建 iOS 软件源 app.json")
     parser.add_argument("--only", metavar="APP_ID", help="粒子模式：只同步指定 App，结果写片段文件")
     parser.add_argument("--fragment", metavar="PATH", help="片段输出路径（配合 --only，默认 out/<APP_ID>.json）")
+    parser.add_argument("--telegram-all", metavar="DIR", help="批量同步所有 Telegram App，片段写入目录")
     parser.add_argument("--merge", metavar="DIR", help="汇总模式：合并片段目录并写出 app.json")
     args = parser.parse_args()
     if args.merge:
         cmd_merge(args.merge)
+    elif args.telegram_all:
+        cmd_telegram_all(args.telegram_all)
     elif args.only:
         cmd_only(args.only, args.fragment or f"out/{args.only}.json")
     else:
