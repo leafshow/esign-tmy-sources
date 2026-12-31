@@ -343,6 +343,28 @@ def extract_icon_from_ipa(ipa_path):
         return None
 
 
+def read_ipa_metadata(ipa_path):
+    """读取 IPA 内应用名称和 bundle id；名称取 DisplayName -> Name。"""
+    meta = {}
+    try:
+        with zipfile.ZipFile(ipa_path) as z:
+            for name in z.namelist():
+                if name.startswith("Payload/") and name.endswith(".app/Info.plist") and name.count("/") == 2:
+                    with z.open(name) as f:
+                        pl = plistlib.load(f)
+                    meta["bundle_identifier"] = str(pl.get("CFBundleIdentifier") or "").strip()
+                    display = str(pl.get("CFBundleDisplayName") or "").strip()
+                    bundle_name = str(pl.get("CFBundleName") or "").strip()
+                    if display and "$(" not in display:
+                        meta["display_name"] = display
+                    elif bundle_name and "$(" not in bundle_name:
+                        meta["display_name"] = bundle_name
+                    break
+    except Exception:
+        return meta
+    return meta
+
+
 def resolve_bundle_id_from_ipa_file(ipa_path):
     """从已下载的 IPA 内 Payload/*.app/Info.plist 解析 CFBundleIdentifier。"""
     with zipfile.ZipFile(ipa_path) as z:
@@ -517,7 +539,7 @@ def gh_upload_asset(repo, token, release_id, name, path):
     return resp.json().get("size", Path(path).stat().st_size)
 
 
-def storage_upload_file(app_id, bid, version, ipa_path):
+def storage_upload_file(app_id, bid, version, ipa_path, asset_name=None):
     """上传本地 IPA 到配置的存储（github-release / r2），返回 downloadURL。
 
     asset/key 名含 app_id 前缀：同一 bundleId 的多个变体（如 RyukGram 完整版与
@@ -529,7 +551,13 @@ def storage_upload_file(app_id, bid, version, ipa_path):
         token = gh_token()
         tag = st.get("tag") or "ipa-store"
         release_id = ensure_gh_release(repo, token, tag)
-        name = f"{ascii_slug(app_id)}_{ascii_slug(bid)}_{sanitize_version(version)}.ipa"
+        if asset_name:
+            # GitHub Release asset 名不能包含路径分隔符，其余保留群组原名。
+            name = os.path.basename(str(asset_name)).replace("/", "_").replace("\\", "_")
+            if not name.lower().endswith(".ipa"):
+                name += ".ipa"
+        else:
+            name = f"{ascii_slug(app_id)}_{ascii_slug(bid)}_{sanitize_version(version)}.ipa"
         size = gh_upload_asset(repo, token, release_id, name, ipa_path)
         log(app_id, f"已上传 GitHub Release:{tag}/{name} ({size} bytes)")
         return f"https://github.com/{repo}/releases/download/{tag}/{name}"
@@ -790,19 +818,31 @@ def process_tg_app(app_cfg, existing, tg_state=None, channel_messages=None, chan
     cache_hit = bool(cache_version and cache_file
                      and cache_version == str((existing or {}).get("version") or "")
                      and cache_file == info.get("file_name"))
-    _tg_state_update(tg_state, state_key, info, cache_version or (existing or {}).get("version") or "")
-    if cache_hit:
+    old_url = str((existing or {}).get("downloadURL") or "")
+    old_icon = str((existing or {}).get("iconURL") or "")
+    tg_name_ok = bool(info.get("file_name") and info.get("file_name") in old_url.rsplit("/", 1)[-1])
+    tg_icon_ok = bool(
+        old_icon
+        and "/icon_" in old_icon
+        and "mzstatic.com" not in old_icon
+    )
+    if cache_hit and existing and tg_name_ok and tg_icon_ok:
         log(app_cfg["id"], f"缓存命中，版本未变 (v{cache_version})")
         return None
+    force_fix = False
+    if cache_hit:
+        log(app_cfg["id"], "缓存命中，但资源命名或图标来源需修复，重新转存")
+        force_fix = True
+    _tg_state_update(tg_state, state_key, info, cache_version or (existing or {}).get("version") or "")
 
     m = re.search(vp, info["file_name"]) if vp else re.search(r"(\d+(?:\.\d+)+)", info["file_name"])
     version = m.group(1) if m else info["date"].strftime("%Y%m%d")
     version = sanitize_version(version)
-    if existing and existing.get("version") == version:
-        old_url = str(existing.get("downloadURL") or "")
-        old_icon = str(existing.get("iconURL") or "")
-        needs_fix = (ascii_slug(app_cfg["id"]) not in old_url.rsplit("/", 1)[-1]
-                     or not old_icon or "icons/source.png" in old_icon)
+    if existing and existing.get("version") == version and not force_fix:
+        needs_fix = (not tg_name_ok
+                     or not tg_icon_ok
+                     or not old_icon
+                     or "icons/source.png" in old_icon)
         if not needs_fix:
             log(app_cfg["id"], f"无更新 (v{version})")
             return None
@@ -823,14 +863,22 @@ def process_tg_app(app_cfg, existing, tg_state=None, channel_messages=None, chan
             log(app_cfg["id"], "未配置 bundleIdentifier，从 IPA 自动解析")
             bid = resolve_bundle_id_from_ipa_file(ipa_path)
             log(app_cfg["id"], f"解析到 bundleIdentifier: {bid}")
-        url = storage_upload_file(app_cfg["id"], bid, version, ipa_path)
-        icon_url = app_cfg.get("iconURL") or itunes_artwork(bid) or storage_upload_icon(app_cfg["id"], bid, extract_icon_from_ipa(ipa_path))
+        ipa_meta = read_ipa_metadata(ipa_path)
+        if not bid:
+            bid = ipa_meta.get("bundle_identifier") or bid
+        url = storage_upload_file(app_cfg["id"], bid, version, ipa_path,
+                                  asset_name=info.get("file_name"))
+        ipa_icon = extract_icon_from_ipa(ipa_path)
+        icon_url = (app_cfg.get("iconURL")
+                    or (storage_upload_icon(app_cfg["id"], bid, ipa_icon) if ipa_icon else "")
+                    or itunes_artwork(bid))
         if icon_url:
             log(app_cfg["id"], f"图标: {icon_url}")
     finally:
         shutil.rmtree(tmpdir, ignore_errors=True)
 
     meta = {
+        "display_name": ipa_meta.get("display_name") or "",
         "version": version,
         "versionDate": info["date"].astimezone(timezone.utc).isoformat(),
         "versionDescription": (info.get("caption") or "")[:500],
@@ -839,7 +887,10 @@ def process_tg_app(app_cfg, existing, tg_state=None, channel_messages=None, chan
     }
     log(app_cfg["id"], f"已转存 (v{version}, {size} bytes)")
     _tg_state_update(tg_state, state_key, info, version, version)
-    return build_entry(app_cfg, bid, meta, url, size)
+    entry = build_entry(app_cfg, bid, meta, url, size)
+    if meta.get("display_name"):
+        entry["name"] = meta["display_name"]
+    return entry
 
 
 def load_existing_maps():
@@ -947,6 +998,9 @@ def refresh_static_fields(entry, app_cfg):
     if not isinstance(entry, dict):
         return entry
     for f in STATIC_FIELDS:
+        # Telegram 包内读取到的真实应用名优先于配置中的手工名称。
+        if f == "name" and app_cfg.get("telegram") and entry.get("name"):
+            continue
         v = app_cfg.get(f)
         if v:
             entry[f] = v

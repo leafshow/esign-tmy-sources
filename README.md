@@ -106,6 +106,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 - 北京时间 9/12/15/18/21/24 点各扫描一轮；版本未变时只检查不下载，幂等
 - 来源类型：未加密 JSON 源（ESign/AltStore）、GitHub Release、Telegram 公开频道
 - Telegram 频道按频道级消息游标增量扫描：同一频道只建立一次连接，版本和消息 ID 缓存在 `sync/tg_state.json`，没有新消息时跳过下载
+- Telegram IPA 上传时保留群组原始文件名，应用名称优先读取包内 `CFBundleDisplayName`，图标优先从 IPA 内提取
 - IPA 转存到本仓库 `ipa-store` Release 资产（TG 文件链接会过期必须转存；GitHub Release 直链永久有效则直接引用），每轮 merge 后清理未被 `app.json` 引用的历史 ipa 资产
 - 所有 `github.com` 下载链接在输出层自动加 gh-proxy 镜像前缀，提升国内可达性
 - 生成 `app.json` 时按配置 `id` 去重（同 `bundleIdentifier` 的多个变体各自独立），同一应用只保留最新版本
