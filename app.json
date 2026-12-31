@@ -274,6 +274,21 @@
       "id": "gta_v_优化增强"
     },
     {
+      "name": "GTA V",
+      "bundleIdentifier": "kuka.ioskuka.gtavios",
+      "developerName": "ResourcePlanet",
+      "version": "6.2.1",
+      "versionDate": "2026-12-31T13:59:10.655613+00:00",
+      "versionDescription": "",
+      "downloadURL": "https://gh-proxy.com/https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/gta_v_-a0d3a965_kuka.ioskuka.gtavios_6.2.1.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_kuka.ioskuka.gtavios.png",
+      "tintColor": "007AFF",
+      "size": 85215950,
+      "type": 1,
+      "id": "gta_v_优化版本"
+    },
+    {
       "name": "🄷🅆 Home workouts",
       "bundleIdentifier": "com.abishkking.maleworkout",
       "developerName": "ResourcePlanet",
@@ -917,6 +932,21 @@
       "size": 59665366,
       "type": 1,
       "id": "锁屏启动"
+    },
+    {
+      "name": "闲鱼",
+      "bundleIdentifier": "com.taobao.fleamarket",
+      "developerName": "ResourcePlanet",
+      "version": "7.28.50",
+      "versionDate": "2026-12-31T14:01:22.535511+00:00",
+      "versionDescription": "",
+      "downloadURL": "https://gh-proxy.com/https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/__-089b1d95_com.taobao.fleamarket_7.28.50.ipa",
+      "localizedDescription": "",
+      "iconURL": "https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/icon_com.taobao.fleamarket.png",
+      "tintColor": "007AFF",
+      "size": 166388724,
+      "type": 1,
+      "id": "闲鱼_助手_巨魔商店"
     }
   ],
   "iconURL": "https://raw.githubusercontent.com/leafshow/esign-tmy-sources/main/assets/icons/source.png",
