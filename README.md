@@ -105,7 +105,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 
 - 北京时间 9/12/15/18/21/24 点各扫描一轮；版本未变时只检查不下载，幂等
 - 来源类型：未加密 JSON 源（ESign/AltStore）、GitHub Release、Telegram 公开频道
-- IPA 转存到本仓库 `ipa-store` Release 资产（TG 文件链接会过期必须转存；GitHub Release 直链永久有效则直接引用）
+- IPA 转存到本仓库 `ipa-store` Release 资产（TG 文件链接会过期必须转存；GitHub Release 直链永久有效则直接引用），每轮 merge 后清理未被 `app.json` 引用的历史 ipa 资产
 - 所有 `github.com` 下载链接在输出层自动加 gh-proxy 镜像前缀，提升国内可达性
 - 生成 `app.json` 时按配置 `id` 去重（同 `bundleIdentifier` 的多个变体各自独立），同一应用只保留最新版本
 - 每轮检查结果写入 [CHANGELOG.md](CHANGELOG.md)（保留最近 60 轮）并刷新上方"最近更新"区块

@@ -569,11 +569,29 @@ def storage_upload_icon(app_id, bid, png_bytes):
 
 
 def cleanup_legacy_assets():
-    """merge 阶段清理旧命名的 IPA 资产（非 ASCII / 旧前缀格式），图标资产保留。"""
+    """merge 阶段清理未被 app.json 引用的 IPA 资产。
+
+    旧实现只按命名正则删，格式合法但已不被引用的历史 ipa（同 bid 多版本、
+    命名规则变更残留）会一直留着。改为以刚写入的 app.json 为准：保留被引用
+    的，其余 ipa 一律删除；图标 png 不受影响。
+    """
     st = CFG.get("storage", {}) or {}
     if st.get("type") != "github-release":
         return
     try:
+        try:
+            apps = load_json(APP_JSON_PATH).get("apps") or []
+        except (ValueError, OSError):
+            log("cleanup", "app.json 不可读，跳过清理（避免误删）")
+            return
+        referenced = {
+            str(a.get("downloadURL") or "").rsplit("/", 1)[-1]
+            for a in apps if isinstance(a, dict)
+        }
+        referenced.discard("")
+        if not referenced:
+            log("cleanup", "app.json 无任何下载链接，跳过清理（避免误删）")
+            return
         repo = gh_storage_repo(st)
         token = gh_token()
         tag = st.get("tag") or "ipa-store"
@@ -587,12 +605,12 @@ def cleanup_legacy_assets():
         removed = 0
         for a in assets:
             name = a.get("name") or ""
-            if name.lower().endswith(".ipa") and (not name.isascii() or not re.fullmatch(r"[A-Za-z0-9._-]+_[A-Za-z0-9._-]+_[A-Za-z0-9._-]+\.ipa", name)):
+            if name.lower().endswith(".ipa") and name not in referenced:
                 dl = requests.delete(a["url"], headers=headers, timeout=TIMEOUT)
                 if dl.status_code < 300:
                     removed += 1
         if removed:
-            log("cleanup", f"已清理 {removed} 个旧命名 IPA 资产")
+            log("cleanup", f"已清理 {removed} 个未被引用的 IPA 资产")
     except Exception as exc:
         log("cleanup", f"清理旧资产失败（忽略）: {exc}")
 
