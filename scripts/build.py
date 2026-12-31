@@ -9,6 +9,7 @@
 """
 
 import argparse
+import base64
 import hashlib
 import json
 import os
@@ -18,6 +19,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 import zipfile
 import zlib
 from datetime import datetime, timedelta, timezone
@@ -552,8 +554,12 @@ def storage_upload_file(app_id, bid, version, ipa_path, asset_name=None):
         tag = st.get("tag") or "ipa-store"
         release_id = ensure_gh_release(repo, token, tag)
         if asset_name:
-            # GitHub Release asset 名不能包含路径分隔符，其余保留群组原名。
-            name = os.path.basename(str(asset_name)).replace("/", "_").replace("\\", "_")
+            # GitHub Release 会拒绝部分 Unicode 资产名；保留可读前缀并附加稳定哈希。
+            original = os.path.basename(str(asset_name)).replace("/", "_").replace("\\", "_")
+            stem = unicodedata.normalize("NFKC", original)
+            stem = stem[:-4] if stem.lower().endswith(".ipa") else stem
+            safe_stem = re.sub(r"[^A-Za-z0-9._-]+", "_", stem).strip("._-")[:80] or "app"
+            name = f"{safe_stem}_{hashlib.md5(original.encode('utf-8')).hexdigest()[:8]}.ipa"
             if not name.lower().endswith(".ipa"):
                 name += ".ipa"
         else:
@@ -572,26 +578,17 @@ def storage_upload_file(app_id, bid, version, ipa_path, asset_name=None):
 
 
 def storage_upload_icon(app_id, bid, png_bytes):
-    """上传应用图标到 ipa-store Release，返回 downloadURL（失败返回空）。"""
+    """写入仓库图标目录，返回 raw.githubusercontent.com URL。"""
     if not png_bytes:
         return ""
-    st = CFG.get("storage", {}) or {}
-    if st.get("type") != "github-release":
-        return ""
     try:
-        repo = gh_storage_repo(st)
-        token = gh_token()
-        tag = st.get("tag") or "ipa-store"
-        release_id = ensure_gh_release(repo, token, tag)
-        name = f"icon_{ascii_slug(bid)}.png"
-        import tempfile as _tf
-        from pathlib import Path as _P
-        with _tf.TemporaryDirectory() as tmp:
-            p = _P(tmp) / name
-            p.write_bytes(png_bytes)
-            gh_upload_asset(repo, token, release_id, name, p)
-        log(app_id, f"已上传图标 {name}")
-        return f"https://github.com/{repo}/releases/download/{tag}/{name}"
+        repo = gh_storage_repo(CFG.get("storage", {}) or {})
+        name = f"{ascii_slug(app_id)}.png"
+        out = ROOT / "assets" / "icons" / name
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_bytes(png_bytes)
+        log(app_id, f"已写入图标 assets/icons/{name}")
+        return f"https://raw.githubusercontent.com/{repo}/main/assets/icons/{name}"
     except Exception as exc:
         log(app_id, f"图标上传失败: {exc}")
         return ""
@@ -798,6 +795,14 @@ def process_tg_app(app_cfg, existing, tg_state=None, channel_messages=None, chan
     pattern = tg_cfg.get("filenamePattern") or r"(?i)\.ipa$"
     limit = int(tg_cfg.get("limit") or 100)
     state = _tg_state_for_app(tg_state, state_key)
+    if not state:
+        state = _tg_state_for_app(tg_state, app_id)
+    if not state:
+        for key, item in ((tg_state or {}).get("apps") or {}).items():
+            if isinstance(key, str) and key.endswith(f"#{app_id}") and isinstance(item, dict):
+                state = item
+                state_key = key
+                break
     min_id = int((state or {}).get("last_message_id") or 0)
     cache_version = str((state or {}).get("version") or "")
     cache_file = str((state or {}).get("file_name") or "")
@@ -820,11 +825,14 @@ def process_tg_app(app_cfg, existing, tg_state=None, channel_messages=None, chan
                      and cache_file == info.get("file_name"))
     old_url = str((existing or {}).get("downloadURL") or "")
     old_icon = str((existing or {}).get("iconURL") or "")
-    tg_name_ok = bool(info.get("file_name") and info.get("file_name") in old_url.rsplit("/", 1)[-1])
+    tg_name_ok = bool(old_url.lower().endswith(".ipa"))
     tg_icon_ok = bool(
         old_icon
-        and "/icon_" in old_icon
+        and "/assets/icons/" in old_icon
         and "mzstatic.com" not in old_icon
+        and (
+            ROOT / "assets" / "icons" / f"{ascii_slug(app_id)}.png"
+        ).exists()
     )
     if cache_hit and existing and tg_name_ok and tg_icon_ok:
         log(app_cfg["id"], f"缓存命中，版本未变 (v{cache_version})")
@@ -1007,7 +1015,7 @@ def refresh_static_fields(entry, app_cfg):
     return entry
 
 
-def process_one(app_cfg, existing, existing_by_bid, tg_state=None):
+def process_one(app_cfg, existing, existing_by_bid, tg_state=None, state_key=None):
     """处理单个 App，返回 (entry, error)。
 
     entry 为本次最新条目；无更新或失败时回落 existing（可能为 None）。
@@ -1022,7 +1030,7 @@ def process_one(app_cfg, existing, existing_by_bid, tg_state=None):
             else:
                 entry = process_json_app(app_cfg, existing_by_bid)
         elif app_cfg.get("telegram"):
-            entry = process_tg_app(app_cfg, existing, tg_state)
+            entry = process_tg_app(app_cfg, existing, tg_state, state_key=state_key)
         else:
             raise ValueError("配置缺少 updateSource 或 telegram")
         return refresh_static_fields(entry if entry is not None else existing, app_cfg), None
@@ -1307,16 +1315,25 @@ def cmd_only(app_id, fragment_path):
     existing_by_bid, existing_by_name, existing_by_id = load_existing_maps()
     existing = find_existing(candidates[0], existing_by_bid, existing_by_name, existing_by_id)
     tg_state = {}
+    state_key = None
     if candidates[0].get("telegram"):
         tg_state = load_tg_state_file()
         if not tg_state and isinstance(existing, dict):
             tg_state = load_tg_state(existing.get("_tgState"))
-    entry, err = process_one(candidates[0], existing, existing_by_bid, tg_state)
+        channel = (candidates[0].get("telegram") or {}).get("channel", "")
+        if channel:
+            state_key = f"{channel}#{app_id}"
+    entry, err = process_one(candidates[0], existing, existing_by_bid, tg_state, state_key=state_key)
     if not isinstance(entry, dict):
         entry = None
     frag_path = Path(fragment_path)
     frag_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {"id": app_id, "entry": entry, "error": err}
+    icon_name = f"{ascii_slug(app_id)}.png"
+    icon_path = ROOT / "assets" / "icons" / icon_name
+    if icon_path.is_file() and isinstance(entry, dict) and "/assets/icons/" in str(entry.get("iconURL") or ""):
+        payload["iconFile"] = icon_name
+        payload["iconData"] = base64.b64encode(icon_path.read_bytes()).decode("ascii")
     if tg_state:
         payload["tgState"] = tg_state
     save_json(frag_path, payload)
@@ -1420,16 +1437,15 @@ def cmd_merge(frag_dir):
         entry = frag.get("entry") if isinstance(frag, dict) else None
         if isinstance(frag, dict) and isinstance(frag.get("tgState"), dict):
             merge_tg_state(persisted_tg_state, frag.get("tgState"))
+        if isinstance(frag, dict) and frag.get("iconFile") and frag.get("iconData"):
+            try:
+                icon_path = ROOT / "assets" / "icons" / os.path.basename(str(frag["iconFile"]))
+                icon_path.parent.mkdir(parents=True, exist_ok=True)
+                icon_path.write_bytes(base64.b64decode(frag["iconData"]))
+            except Exception as exc:
+                log("merge", f"[{app_id}] 图标片段写回失败: {exc}")
         if isinstance(entry, dict):
             existing = find_existing(app_cfg, existing_by_bid, existing_by_name, existing_by_id)
-            old_state = ((load_tg_state(existing.get("_tgState")).get("apps") or {}).get(app_id)
-                         if isinstance(existing, dict) else None)
-            new_state = ((load_tg_state(frag.get("tgState")).get("apps") or {}).get(app_id)
-                         if isinstance(frag, dict) else None)
-            if old_state or new_state:
-                merged_state = dict(old_state or {})
-                merged_state.update(new_state or {})
-                merge_tg_app_state(persisted_tg_state, app_id, merged_state)
             entry.pop("_tgState", None)
             # 片段外层带 config id；写入 entry 使 dedupe 能区分同 bundleId 的不同变体
             entry.setdefault("id", app_id)
@@ -1464,13 +1480,6 @@ def cmd_merge(frag_dir):
             log("merge", f"[{app_id}] 片段无可用条目 (error: {error})，回落旧条目")
         existing = find_existing(app_cfg, existing_by_bid, existing_by_name, existing_by_id)
         if isinstance(existing, dict):
-            old_state = ((load_tg_state(existing.get("_tgState")).get("apps") or {}).get(app_id))
-            new_state = ((load_tg_state(frag.get("tgState")).get("apps") or {}).get(app_id)
-                         if isinstance(frag, dict) else None)
-            if old_state or new_state:
-                merged_state = dict(old_state or {})
-                merged_state.update(new_state or {})
-                merge_tg_app_state(persisted_tg_state, app_id, merged_state)
             bid = str(existing.get("bundleIdentifier") or "").strip()
             name = str(existing.get("name") or "").strip()
             existing_key = ("bid", bid) if bid else ("name", name)
@@ -1504,7 +1513,7 @@ def cmd_merge(frag_dir):
     (frag_dir / "commit_msg.txt").write_text(commit_message(rows) + "\n", encoding="utf-8")
 
 
-if __name__ == "__main__":
+def main():
     parser = argparse.ArgumentParser(description="构建 iOS 软件源 app.json")
     parser.add_argument("--only", metavar="APP_ID", help="粒子模式：只同步指定 App，结果写片段文件")
     parser.add_argument("--fragment", metavar="PATH", help="片段输出路径（配合 --only，默认 out/<APP_ID>.json）")
@@ -1517,5 +1526,7 @@ if __name__ == "__main__":
         cmd_telegram_all(args.telegram_all)
     elif args.only:
         cmd_only(args.only, args.fragment or f"out/{args.only}.json")
-    else:
-        main()
+
+
+if __name__ == "__main__":
+    main()
