@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 ## 最近更新
 
 <!-- changelog:start -->
-### 2026-12-31 22:04 · workflow_dispatch
+### 2027-01-01 00:03 · workflow_dispatch
 
 | App | 结果 | 版本 |
 |---|---|---|
@@ -48,7 +48,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | CS2手游 | ✅ 无更新 | 1.3.0.1 |
 | Fito | ✅ 无更新 | 3.30.0 |
 | GTA V | ✅ 无更新 | 6.5.2 |
-| GTA V | 🔄 已更新 | 6.5.2 → 6.2.1 |
+| GTA V | ✅ 无更新 | 6.2.1 |
 | 🄷🅆 Home workouts | ✅ 无更新 | 1.55.0 |
 | Husk | ✅ 无更新 | 2.0 |
 | IconLib_图标下载 | ✅ 无更新 | 2.0 |
@@ -94,9 +94,9 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | 练写字 | ✅ 无更新 | 4.0.1 |
 | 鉴黄放映机 | ✅ 无更新 | 1.4.11 |
 | 锁屏启动 | ✅ 无更新 | 2.1.7 |
-| 闲鱼 | 🔄 已更新 | 7.28.70 → 7.28.50 |
+| 闲鱼 | ✅ 无更新 | 7.28.50 |
 
-共 65 个 App：更新 2 · 无更新 63 · 失败 0 · 缺片段 0
+共 65 个 App：更新 0 · 无更新 65 · 失败 0 · 缺片段 0
 
 **[完整更新日志 →](CHANGELOG.md)**
 <!-- changelog:end -->
