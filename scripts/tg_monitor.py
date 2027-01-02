@@ -87,7 +87,7 @@ async def _get_entity(client, channel):
         return await client.get_entity(normalize_channel(channel))
 
 
-def find_latest_ipa(channel, filename_pattern=r"(?i)\.ipa$", version_pattern=None, limit=100, min_id=0,
+def find_latest_ipa(channel, filename_pattern=r"(?i)\.ipa$", version_pattern=None, limit=2000, min_id=0,
                     max_id=0):
     """扫描公开频道最近 limit 条消息（新到旧），返回最优匹配的文件信息（不下载）。
 
@@ -136,7 +136,7 @@ def find_latest_ipa(channel, filename_pattern=r"(?i)\.ipa$", version_pattern=Non
     return asyncio.run(_run())
 
 
-def scan_channel_ips(channel, limit=100, min_id=0, max_id=0):
+def scan_channel_ips(channel, limit=2000, min_id=0, max_id=0):
     """一次连接扫描频道，返回所有 .ipa 消息元数据（新到旧，不下载）。
 
     同一个频道有多个 App 时，批量扫描只建立一次 Telethon 连接，后续各 App
