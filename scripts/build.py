@@ -24,7 +24,7 @@ import zipfile
 import zlib
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 import requests
 
@@ -511,7 +511,7 @@ def ensure_gh_release(repo, token, tag):
 
 
 def gh_upload_asset(repo, token, release_id, name, path):
-    """上传 asset（同名先删，并发安全），返回资产大小。"""
+    """上传 asset（同名先删，并发安全），返回 GitHub 实际保存的名称和大小。"""
     headers = gh_headers(token)
 
     def _delete_existing():
@@ -538,7 +538,23 @@ def gh_upload_asset(repo, token, release_id, name, path):
         _delete_existing()
         resp = _post()
     resp.raise_for_status()
-    return resp.json().get("size", Path(path).stat().st_size)
+    uploaded = resp.json()
+    return uploaded.get("name") or name, uploaded.get("size", Path(path).stat().st_size)
+
+
+def tg_original_asset_name(asset_name):
+    """返回上传时参与稳定哈希计算的原始文件名。"""
+    return os.path.basename(str(asset_name)).replace("/", "_").replace("\\", "_")
+
+
+def github_release_asset_name(asset_name):
+    """把 Telegram 文件名转为 GitHub Release 接受的 ASCII 名称。"""
+    original = tg_original_asset_name(asset_name)
+    stem = unicodedata.normalize("NFKC", original)
+    stem = stem[:-4] if stem.lower().endswith(".ipa") else stem
+    safe_stem = re.sub(r"[^A-Za-z0-9._-]+", "_", stem).strip("._-")[:80] or "app"
+    digest = hashlib.md5(original.encode("utf-8")).hexdigest()[:8]
+    return f"{safe_stem}_{digest}.ipa"
 
 
 def storage_upload_file(app_id, bid, version, ipa_path, asset_name=None):
@@ -555,18 +571,12 @@ def storage_upload_file(app_id, bid, version, ipa_path, asset_name=None):
         release_id = ensure_gh_release(repo, token, tag)
         if asset_name:
             # GitHub Release 会拒绝部分 Unicode 资产名；保留可读前缀并附加稳定哈希。
-            original = os.path.basename(str(asset_name)).replace("/", "_").replace("\\", "_")
-            stem = unicodedata.normalize("NFKC", original)
-            stem = stem[:-4] if stem.lower().endswith(".ipa") else stem
-            safe_stem = re.sub(r"[^A-Za-z0-9._-]+", "_", stem).strip("._-")[:80] or "app"
-            name = f"{safe_stem}_{hashlib.md5(original.encode('utf-8')).hexdigest()[:8]}.ipa"
-            if not name.lower().endswith(".ipa"):
-                name += ".ipa"
+            name = github_release_asset_name(asset_name)
         else:
             name = f"{ascii_slug(app_id)}_{ascii_slug(bid)}_{sanitize_version(version)}.ipa"
-        size = gh_upload_asset(repo, token, release_id, name, ipa_path)
-        log(app_id, f"已上传 GitHub Release:{tag}/{name} ({size} bytes)")
-        return f"https://github.com/{repo}/releases/download/{tag}/{name}"
+        uploaded_name, size = gh_upload_asset(repo, token, release_id, name, ipa_path)
+        log(app_id, f"已上传 GitHub Release:{tag}/{uploaded_name} ({size} bytes)")
+        return f"https://github.com/{repo}/releases/download/{tag}/{quote(uploaded_name, safe='')}"
     r2, err = r2_client(CFG)
     if r2 is None:
         raise ValueError(f"存储不可用: {err}")
@@ -610,10 +620,7 @@ def cleanup_legacy_assets():
         except (ValueError, OSError):
             log("cleanup", "app.json 不可读，跳过清理（避免误删）")
             return
-        referenced = {
-            str(a.get("downloadURL") or "").rsplit("/", 1)[-1]
-            for a in apps if isinstance(a, dict)
-        }
+        referenced = {release_asset_basename(a.get("downloadURL")) for a in apps if isinstance(a, dict)}
         referenced.discard("")
         if not referenced:
             log("cleanup", "app.json 无任何下载链接，跳过清理（避免误删）")
@@ -639,6 +646,81 @@ def cleanup_legacy_assets():
             log("cleanup", f"已清理 {removed} 个未被引用的 IPA 资产")
     except Exception as exc:
         log("cleanup", f"清理旧资产失败（忽略）: {exc}")
+
+
+def release_asset_basename(url):
+    """从原始或带镜像前缀的下载链接中提取 Release 资产名。"""
+    return unquote(str(url or "").split("?", 1)[0].rsplit("/", 1)[-1])
+
+
+def cmd_repair_assets(dry_run=False):
+    """按 Telegram 原始文件名哈希修复 app.json 中失效的 Release 引用。"""
+    global CFG
+    CFG = load_json(CONFIG_PATH)
+    st = CFG.get("storage", {}) or {}
+    if st.get("type") != "github-release":
+        raise ValueError("当前仅支持修复 github-release 存储")
+    repo = gh_storage_repo(st)
+    token = gh_token()
+    tag = st.get("tag") or "ipa-store"
+    release_prefix = f"https://github.com/{repo}/releases/download/{tag}/"
+    headers = gh_headers(token)
+    resp = requests.get(f"https://api.github.com/repos/{repo}/releases/tags/{tag}", headers=headers, timeout=TIMEOUT)
+    resp.raise_for_status()
+    release_id = resp.json()["id"]
+    assets = gh_paginate(f"https://api.github.com/repos/{repo}/releases/{release_id}/assets?per_page=100", token)
+    asset_names = {str(a.get("name") or "") for a in assets if str(a.get("name") or "").lower().endswith(".ipa")}
+    source = load_json(APP_JSON_PATH)
+    apps = source.get("apps") or []
+    tg_state = load_tg_state_file()
+    configured = {str(a.get("id") or ""): a for a in enabled_apps()}
+    fixed = []
+    unresolved = []
+    for app in apps:
+        if not isinstance(app, dict):
+            continue
+        app_id = str(app.get("id") or "")
+        url = str(app.get("downloadURL") or "")
+        if release_prefix not in url:
+            continue
+        current_name = release_asset_basename(url)
+        if not current_name or current_name in asset_names:
+            continue
+        app_cfg = configured.get(app_id) or {}
+        if not app_cfg.get("telegram"):
+            unresolved.append((app_id, current_name, "非 Telegram 来源"))
+            continue
+        state_key = f"{(app_cfg.get('telegram') or {}).get('channel', '')}#{app_id}"
+        state = _tg_state_for_app(tg_state, state_key)
+        if not state:
+            state = next(
+                (v for k, v in (tg_state.get("apps") or {}).items()
+                 if isinstance(k, str) and k.endswith(f"#{app_id}") and isinstance(v, dict)),
+                None,
+            )
+        original = tg_original_asset_name((state or {}).get("file_name") or "")
+        if not original:
+            unresolved.append((app_id, current_name, "Telegram 缓存缺少原始文件名"))
+            continue
+        digest = hashlib.md5(original.encode("utf-8")).hexdigest()[:8]
+        candidates = sorted(name for name in asset_names if name.endswith(f"_{digest}.ipa"))
+        if len(candidates) != 1:
+            unresolved.append((app_id, current_name, f"哈希 {digest} 匹配到 {len(candidates)} 个资产"))
+            continue
+        replacement = candidates[0]
+        if not url.rsplit("/", 1)[0]:
+            unresolved.append((app_id, current_name, "下载链接缺少路径前缀"))
+            continue
+        app["downloadURL"] = f"{url.rsplit('/', 1)[0]}/{quote(replacement, safe='')}"
+        fixed.append((app_id, current_name, replacement))
+    mode = "模拟" if dry_run else "已修复"
+    for app_id, old_name, new_name in fixed:
+        log("repair", f"[{mode}] {app_id}: {old_name} -> {new_name}")
+    for app_id, name, reason in unresolved:
+        log("repair", f"未修复 {app_id}: {name}（{reason}）")
+    if fixed and not dry_run:
+        save_json(APP_JSON_PATH, source)
+    log("repair", f"失效引用 {len(fixed) + len(unresolved)} 个：{mode} {len(fixed)} 个，未修复 {len(unresolved)} 个")
 
 
 def rehost_to_storage(app_id, bid, version, source_url):
@@ -1519,8 +1601,12 @@ def main():
     parser.add_argument("--fragment", metavar="PATH", help="片段输出路径（配合 --only，默认 out/<APP_ID>.json）")
     parser.add_argument("--telegram-all", metavar="DIR", help="批量同步所有 Telegram App，片段写入目录")
     parser.add_argument("--merge", metavar="DIR", help="汇总模式：合并片段目录并写出 app.json")
+    parser.add_argument("--repair-assets", action="store_true", help="按 Telegram 原始文件名修复 app.json 的失效 Release 引用")
+    parser.add_argument("--dry-run", action="store_true", help="配合 --repair-assets，只输出将修复的内容")
     args = parser.parse_args()
-    if args.merge:
+    if args.repair_assets:
+        cmd_repair_assets(dry_run=args.dry_run)
+    elif args.merge:
         cmd_merge(args.merge)
     elif args.telegram_all:
         cmd_telegram_all(args.telegram_all)

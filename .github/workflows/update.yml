@@ -109,6 +109,8 @@ jobs:
           merge-multiple: true
 
       - name: Merge fragments into app.json
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: python scripts/build.py --merge out
 
       - name: Commit changes
