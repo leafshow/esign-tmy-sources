@@ -22,6 +22,24 @@ jobs:
       telegram: ${{ steps.gen.outputs.telegram }}
     steps:
       - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: scripts/requirements.txt
+
+      - name: Install dependencies
+        run: pip install -r scripts/requirements.txt
+
+      - name: Discover Telegram apps
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          TG_API_ID: ${{ secrets.TG_API_ID }}
+          TG_API_HASH: ${{ secrets.TG_API_HASH }}
+          TG_SESSION: ${{ secrets.TG_SESSION }}
+        run: python scripts/build.py --telegram-discover
+
       - id: gen
         run: |
           MATRIX=$(python3 -c "
@@ -37,6 +55,13 @@ jobs:
           ")
           echo "matrix=$MATRIX" >> "$GITHUB_OUTPUT"
 
+      - name: Upload discovered config
+        uses: actions/upload-artifact@v4
+        with:
+          name: apps-config
+          path: scripts/apps.config.json
+          if-no-files-found: error
+
   # 2) 粒子同步：各 App 并行更新，互不影响
   #    fail-fast: false 保证某个失败不取消其余；timeout 单 App 独立计时
   sync:
@@ -49,6 +74,12 @@ jobs:
     timeout-minutes: ${{ matrix.timeout || 10 }}
     steps:
       - uses: actions/checkout@v7
+
+      - name: Download discovered config
+        uses: actions/download-artifact@v4
+        with:
+          name: apps-config
+          path: scripts/
 
       - uses: actions/setup-python@v7
         with:
@@ -107,6 +138,12 @@ jobs:
           pattern: entry-*
           path: out/
           merge-multiple: true
+
+      - name: Download discovered config
+        uses: actions/download-artifact@v4
+        with:
+          name: apps-config
+          path: scripts/
 
       - name: Merge fragments into app.json
         env:

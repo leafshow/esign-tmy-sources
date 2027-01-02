@@ -864,8 +864,231 @@ def _tg_cached_info(channel, state, messages=None):
     }
 
 
+def _tg_variant_pattern(token):
+    if token.isascii():
+        return re.compile(rf"(?<![a-z]){re.escape(token)}(?![a-z])")
+    return re.compile(re.escape(token))
+
+
+AUTO_VARIANT_RAW = (
+    "Plus@巨魔商店",
+    "助手@巨魔商店",
+    "No-Plugins",
+    "noplugins",
+    "sideloaded",
+    "InstaOLED",
+    "RedditFilter",
+    "ThreadSaver",
+    "AppAssassin",
+    "YouMod",
+    "IGFormat",
+    "Regram",
+    "Theta",
+    "NFB+TWI",
+    "优化版本",
+    "优化增强",
+    "代理工具版",
+    "自带隧道版",
+    "永久会员",
+    "解锁会员",
+    "福利软件",
+    "全功能",
+    "iOS宝藏",
+    "巨魔商店",
+    "@巨魔商店",
+    "秋名山",
+    "汉化",
+    "净化",
+    "酷卡",
+    "PRO",
+    "NFB",
+)
+AUTO_VARIANT_RULES = tuple(
+    (_tg_variant_pattern(token.lower()), canonical)
+    for token, canonical in (
+        (token, "no-plugins" if token.lower() in ("no-plugins", "noplugins") else token.lower())
+        for token in AUTO_VARIANT_RAW
+    )
+)
+AUTO_VERSION_RE = re.compile(r"(?<![A-Za-z0-9])v?\d+(?:[._]\d+)+(?:\([^)]*\))?", re.I)
+
+
+def _tg_normalize_key(text):
+    text = unicodedata.normalize("NFKC", str(text or "")).lower()
+    return "".join(ch for ch in text if ch.isalnum())
+
+
+def _tg_group_key(file_name):
+    """把 IPA 文件名归并为（应用基础名, 变体）分组键。"""
+    stem = os.path.basename(str(file_name or ""))
+    stem = stem[:-4] if stem.lower().endswith(".ipa") else stem
+    work = unicodedata.normalize("NFKC", stem).lower()
+    work = re.sub(r"^(?:🄷🅆\s+|\[tg@[^\]]+\])", "", work)
+    variants = []
+    for rule, canonical in AUTO_VARIANT_RULES:
+        if rule.search(work):
+            variants.append(canonical)
+            work = rule.sub(" ", work, count=1)
+    match = AUTO_VERSION_RE.search(work)
+    base_part = work[:match.start()] if match else work
+    base_part = re.sub(r"[-_.\s@\[\]()]+$", "", base_part)
+    if "." in base_part:
+        tail = base_part.rsplit(".", 1)[-1]
+        if _tg_normalize_key(tail):
+            base_part = tail
+    base = _tg_normalize_key(base_part) or _tg_normalize_key(stem)
+    return base, "+".join(sorted(set(variants)))
+
+
+def _tg_display_name(file_name, variant):
+    stem = os.path.basename(str(file_name or ""))
+    stem = stem[:-4] if stem.lower().endswith(".ipa") else stem
+    stem = re.sub(r"^(?:🄷🅆\s+|\[TG@[^\]]+\])", "", stem, flags=re.I)
+    match = AUTO_VERSION_RE.search(stem)
+    name = stem[:match.start()] if match else stem
+    for token in AUTO_VARIANT_RAW:
+        name = re.sub(re.escape(token), "", name, flags=re.I)
+    name = re.sub(r"[-_.\s@\[\]()]+$", "", name).strip(" -_.@[]()")
+    if "." in name:
+        name = name.rsplit(".", 1)[-1]
+    if not name:
+        name = "Telegram App"
+    return f"{name} ({variant})" if variant else name
+
+
+def _tg_version_key(info):
+    match = re.search(r"(\d+(?:[._]\d+)+)", str(info.get("file_name") or ""))
+    nums = tuple(int(x) for x in re.findall(r"\d+", match.group(1))) if match else ()
+    return nums, int(info.get("message_id") or 0)
+
+
+def _tg_auto_id(channel, base, variant):
+    key = f"{tgm.normalize_channel(channel)}|{base}|{variant}"
+    readable = re.sub(r"[^a-z0-9]+", "-", base).strip("-")[:28] or "app"
+    if variant:
+        readable += "-" + re.sub(r"[^a-z0-9]+", "-", variant).strip("-")[:20]
+    return f"tg-{readable}-{hashlib.md5(key.encode('utf-8')).hexdigest()[:8]}"
+
+
+def _tg_filename_pattern(file_name):
+    """精确匹配一个文件名，同时兼容频道中的大小写/全半角差异。"""
+    name = str(file_name or "")
+    escaped = re.escape(name)
+    return f"(?i)^{escaped}$"
+
+
+def _tg_config_aliases(app_cfg):
+    aliases = {
+        _tg_normalize_key(app_cfg.get("name")),
+        _tg_normalize_key(app_cfg.get("id")),
+    }
+    bundle = str(app_cfg.get("bundleIdentifier") or "").strip()
+    if bundle:
+        aliases.add(_tg_normalize_key(bundle.rsplit(".", 1)[-1]))
+    aliases.discard("")
+    return aliases
+
+
+def discover_telegram_apps(channel, messages, tg_apps):
+    """按频道全量消息发现应用，并返回 {app_id: 最新文件}。
+
+    手工配置继续优先使用；已有自动配置按 discoveryKey 延续。剩余文件按基础名
+    和变体归并，取版本最高（并列取消息 ID 最大）的一个生成新配置。
+    """
+    channel_key = tgm.normalize_channel(channel)
+    manual = []
+    auto_by_key = {}
+    for app_cfg in tg_apps:
+        tg_cfg = app_cfg.get("telegram") or {}
+        if app_cfg.get("autoDiscovered") and app_cfg.get("discoveryKey"):
+            auto_by_key[str(app_cfg["discoveryKey"])] = app_cfg
+            continue
+        try:
+            pattern = re.compile(tg_cfg.get("filenamePattern") or r"(?i)\.ipa$")
+        except re.error:
+            continue
+        manual.append((app_cfg, pattern))
+
+    base_aliases = {}
+    for app_cfg, _ in manual:
+        app_id = str(app_cfg.get("id") or "")
+        for alias in _tg_config_aliases(app_cfg):
+            base_aliases.setdefault(alias, set()).add(app_id)
+
+    assigned = {}
+    key_to_id = {}
+    unassigned = []
+    for info in messages or []:
+        base, variant = _tg_group_key(info.get("file_name"))
+        group_key = f"{channel_key}|{base}|{variant}"
+        auto_cfg = auto_by_key.get(group_key)
+        if auto_cfg:
+            assigned.setdefault(str(auto_cfg.get("id") or ""), []).append(info)
+            continue
+        matched = next((cfg for cfg, pattern in manual if pattern.search(str(info.get("file_name") or ""))), None)
+        if matched:
+            app_id = str(matched.get("id") or "")
+            assigned.setdefault(app_id, []).append(info)
+            key_to_id.setdefault((base, variant), app_id)
+            continue
+        unassigned.append((info, base, variant, group_key))
+
+    new_groups = {}
+    for info, base, variant, group_key in unassigned:
+        app_id = key_to_id.get((base, variant))
+        if not app_id and not variant and len(base_aliases.get(base) or ()) == 1:
+            app_id = next(iter(base_aliases[base]))
+        # 手工配置的文件名规则可能过窄（频道改名/加后缀），按基础名别名兜底匹配
+        if not app_id and len(base_aliases.get(base) or ()) == 1:
+            app_id = next(iter(base_aliases[base]))
+        if app_id:
+            assigned.setdefault(app_id, []).append(info)
+            key_to_id.setdefault((base, variant), app_id)
+        else:
+            new_groups.setdefault(group_key, (base, variant, []))[2].append(info)
+
+    selected = {}
+    for app_id, infos in assigned.items():
+        if infos:
+            selected[app_id] = max(infos, key=_tg_version_key)
+
+    for group_key, (base, variant, infos) in new_groups.items():
+        info = max(infos, key=_tg_version_key)
+        app_id = _tg_auto_id(channel, base, variant)
+        app_cfg = {
+            "id": app_id,
+            "name": _tg_display_name(info.get("file_name"), variant),
+            "iconURL": "",
+            "tintColor": "",
+            "developerName": "",
+            "localizedDescription": "",
+            "versionDescription": "",
+            "bundleIdentifier": "",
+            "updateSource": None,
+            "telegram": {
+                "channel": channel,
+                "filenamePattern": _tg_filename_pattern(info.get("file_name")),
+                "versionPattern": r"(\d+(?:[._]\d+)+)",
+                "limit": 2000,
+            },
+            "enabled": True,
+            "autoDiscovered": True,
+            "discoveryKey": group_key,
+        }
+        tg_apps.append(app_cfg)
+        selected[app_id] = info
+
+    for app_cfg in tg_apps:
+        if not app_cfg.get("autoDiscovered"):
+            continue
+        info = selected.get(str(app_cfg.get("id") or ""))
+        if info:
+            app_cfg["telegram"]["filenamePattern"] = _tg_filename_pattern(info.get("file_name"))
+    return selected
+
+
 def process_tg_app(app_cfg, existing, tg_state=None, channel_messages=None, channel=None, download_fn=None,
-                   state_key=None):
+                   state_key=None, selected_info=None):
     tg_cfg = app_cfg["telegram"]
     app_id = str(app_cfg.get("id") or app_cfg.get("name") or "")
     state_key = str(state_key or app_id)
@@ -888,7 +1111,9 @@ def process_tg_app(app_cfg, existing, tg_state=None, channel_messages=None, chan
     min_id = int((state or {}).get("last_message_id") or 0)
     cache_version = str((state or {}).get("version") or "")
     cache_file = str((state or {}).get("file_name") or "")
-    if channel_messages is not None:
+    if selected_info is not None:
+        info = selected_info
+    elif channel_messages is not None:
         info = tgm.match_channel_ips(channel_messages, filename_pattern=pattern,
                                      version_pattern=vp)
         if info is None:
@@ -1423,6 +1648,54 @@ def cmd_only(app_id, fragment_path):
     sys.exit(1 if err else 0)
 
 
+def cmd_telegram_discover():
+    """扫描所有 Telegram 频道，自动补充新应用配置并修复过窄的文件名规则。"""
+    global CFG
+    CFG = load_json(CONFIG_PATH)
+    channels = []
+    for app_cfg in CFG.get("apps", []):
+        channel = (app_cfg.get("telegram") or {}).get("channel")
+        if channel and channel not in channels:
+            channels.append(channel)
+
+    added, refreshed = [], []
+    for channel in channels:
+        try:
+            messages = tgm.scan_channel_ips(channel, limit=2000, min_id=0)
+        except Exception as exc:
+            log("telegram", f"扫描频道失败 {channel}: {exc}")
+            continue
+        channel_apps = [a for a in CFG.get("apps", [])
+                        if (a.get("telegram") or {}).get("channel") == channel]
+        known_ids = {str(a.get("id") or "") for a in CFG.get("apps", [])}
+        selected = discover_telegram_apps(channel, messages, channel_apps)
+        for app_cfg in channel_apps:
+            app_id = str(app_cfg.get("id") or "")
+            if app_cfg.get("autoDiscovered") and app_id not in known_ids:
+                CFG["apps"].append(app_cfg)
+                known_ids.add(app_id)
+                added.append(app_id)
+        for app_cfg in channel_apps:
+            if app_cfg.get("autoDiscovered"):
+                continue
+            info = selected.get(str(app_cfg.get("id") or ""))
+            if not info:
+                continue
+            pattern = (app_cfg.get("telegram") or {}).get("filenamePattern") or ""
+            try:
+                matched = bool(re.search(pattern, str(info.get("file_name") or ""))) if pattern else True
+            except re.error:
+                matched = False
+            if not matched:
+                app_cfg["telegram"]["filenamePattern"] = _tg_filename_pattern(info.get("file_name"))
+                refreshed.append(str(app_cfg.get("id") or ""))
+
+    save_json(CONFIG_PATH, CFG)
+    log("summary", f"Telegram 发现完成：新增 {len(added)} 个，修复文件名规则 {len(refreshed)} 个"
+                   + (f"（新增: {', '.join(added)}）" if added else "")
+                   + (f"（修复: {', '.join(refreshed)}）" if refreshed else ""))
+
+
 def cmd_telegram_all(frag_dir):
     """批量同步所有 Telegram App：每个频道只扫描一次，按缓存游标增量检查。"""
     global CFG
@@ -1442,21 +1715,28 @@ def cmd_telegram_all(frag_dir):
         channel_state = ((persisted_tg_state.get("channels") or {}).get(channel) or {})
         channel_seen = int(channel_state.get("last_message_id") or 0)
         try:
-            if channel_seen:
-                # 只拉取频道游标之后的新消息；没有新消息时直接用缓存构造“未变化”。
-                messages = tgm.scan_channel_ips(channel, limit=400, min_id=channel_seen)
-            else:
-                messages = tgm.scan_channel_ips(channel, limit=400, min_id=0)
+            # 全量发现需要完整频道清单，不能只依赖增量窗口；扫描后再用游标筛选。
+            messages = tgm.scan_channel_ips(channel, limit=2000, min_id=0)
         except Exception as exc:
             messages = []
             log("telegram", f"扫描频道失败 {channel}: {exc}")
         if messages:
+            known_ids = {str(a.get("id") or "") for a in tg_apps}
+            selected = discover_telegram_apps(channel, messages, channel_apps)
+            for app_cfg in channel_apps:
+                app_id = str(app_cfg.get("id") or "")
+                if app_cfg.get("autoDiscovered") and app_id not in known_ids:
+                    tg_apps.append(app_cfg)
+                    CFG["apps"].append(app_cfg)
+                    known_ids.add(app_id)
             persisted_tg_state.setdefault("channels", {})[channel] = {
                 "last_message_id": max(
                     channel_seen,
                     max(int(m.get("message_id") or 0) for m in messages),
                 )
             }
+        else:
+            selected = {}
         for app_cfg in channel_apps:
             app_id = str(app_cfg.get("id") or app_cfg.get("name") or "unknown")
             existing = find_existing(app_cfg, existing_by_bid, existing_by_name, existing_by_id)
@@ -1466,6 +1746,7 @@ def cmd_telegram_all(frag_dir):
                     channel_messages=messages,
                     channel=channel,
                     state_key=f"{channel}#{app_id}",
+                    selected_info=selected.get(app_id),
                 )
                 err = None
             except Exception as exc:
@@ -1476,8 +1757,6 @@ def cmd_telegram_all(frag_dir):
             if err:
                 failed.append(app_id)
             frag_path = frag_dir / f"{app_id}.json"
-            # 无更新时片段仍写回旧条目，publish 才能按 unchanged 统计，
-            # 而不是把 entry=None 误判成同步失败。
             if entry is None and err is None and isinstance(existing, dict):
                 entry = refresh_static_fields(existing, app_cfg)
             save_json(frag_path, {
@@ -1600,6 +1879,7 @@ def main():
     parser.add_argument("--only", metavar="APP_ID", help="粒子模式：只同步指定 App，结果写片段文件")
     parser.add_argument("--fragment", metavar="PATH", help="片段输出路径（配合 --only，默认 out/<APP_ID>.json）")
     parser.add_argument("--telegram-all", metavar="DIR", help="批量同步所有 Telegram App，片段写入目录")
+    parser.add_argument("--telegram-discover", action="store_true", help="扫描 Telegram 频道，自动补充应用配置")
     parser.add_argument("--merge", metavar="DIR", help="汇总模式：合并片段目录并写出 app.json")
     parser.add_argument("--repair-assets", action="store_true", help="按 Telegram 原始文件名修复 app.json 的失效 Release 引用")
     parser.add_argument("--dry-run", action="store_true", help="配合 --repair-assets，只输出将修复的内容")
@@ -1608,6 +1888,8 @@ def main():
         cmd_repair_assets(dry_run=args.dry_run)
     elif args.merge:
         cmd_merge(args.merge)
+    elif args.telegram_discover:
+        cmd_telegram_discover()
     elif args.telegram_all:
         cmd_telegram_all(args.telegram_all)
     elif args.only:
