@@ -26,7 +26,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 ## 最近更新
 
 <!-- changelog:start -->
-### 2027-01-02 20:39 · workflow_dispatch
+### 2027-01-02 21:22 · workflow_dispatch
 
 | App | 结果 | 版本 |
 |---|---|---|
@@ -38,7 +38,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | SoundCloud | ⚠️ 同步失败（回落旧版本）（频道中未找到匹配的 .ipa 文件） | 8.85.0_NexaSCb5 |
 | AirCard | ✅ 无更新 | 1.3.2 |
 | PiliPlus | ✅ 无更新 | 2.2.2-pre3 |
-| Spotify | ✅ 无更新 | 9.2.10 |
+| Spotify | 🔄 已更新 | 9.2.10 → 9.2.10 |
 | 6分钟英语 | ✅ 无更新 | 5.6.6 |
 | 8 Ball Pool Crack | ✅ 无更新 | 56.31.1 |
 | AirCard汉化 | ✅ 无更新 | 1.3.2 |
@@ -79,7 +79,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | VidHub | ✅ 无更新 | 3.0.8 |
 | VlogNow | ✅ 无更新 | 2.19.0 |
 | Wloc虚拟定位 | ✅ 无更新 | 1.0.8 |
-| Wloc虚拟定位 | 🔄 已更新 | 1.0.8 → 1.0.8 |
+| Wloc虚拟定位 | ✅ 无更新 | 1.0.8 |
 | YouTube | ✅ 无更新 | 21.42.4 |
 | 🄷🅆 Zeta | ✅ 无更新 | 2.3.4 |
 | 塔台 | ✅ 无更新 | 1.0.23 |
@@ -95,74 +95,74 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 | 鉴黄放映机 | ✅ 无更新 | 1.4.11 |
 | 锁屏启动 | ✅ 无更新 | 2.1.7 |
 | 闲鱼 | ✅ 无更新 | 7.28.50 |
-| FlashScore-com | 🔄 已更新 | ∅ → 26.13.0 |
-| Bloomberg | 🔄 已更新 | ∅ → 6.72.0 |
-| Threads (threadsaver) | 🔄 已更新 | ∅ → 457.0.0 |
-| Twitter (nfb+twi) | 🔄 已更新 | ∅ → 12.42 |
-| Twitter (nfb) | 🔄 已更新 | ∅ → 12.42 |
-| X (nfb+twi) | 🔄 已更新 | ∅ → 12.42 |
-| X (nfb) | 🔄 已更新 | ∅ → 12.42 |
-| SceneBox | 🔄 已更新 | ∅ → 1.0.2 |
-| YouTube (youmod) | 🔄 已更新 | ∅ → 21.33.6 |
-| Apollo-Reborn | 🔄 已更新 | ∅ → 3.6.0 |
-| instagram | 🔄 已更新 | ∅ → 435.0.0 |
-| YTMUltimate+ | 🔄 已更新 | ∅ → 9.32.4 |
-| Reddit (redditfilter) | 🔄 已更新 | ∅ → 2026.32.0 |
-| respriteapp | 🔄 已更新 | ∅ → 1.59 |
-| 1 | 🔄 已更新 | ∅ → 8.0.1 |
-| RedditDeluxes | ❔ 无旧条目且未产出（The provided authorization is invalid (caused by InvokeWithLayerRequest(InitConnectionRequest(ImportAuthorizationRequest)))） | — |
-| SP | 🔄 已更新 | ∅ → 9.1.68 |
-| YouTube | 🔄 已更新 | 21.42.4 → 21.28 |
-| instagram (instaoled) | 🔄 已更新 | ∅ → 4.10.1.0 |
-| Instagram (igformat+instaoled) | 🔄 已更新 | ∅ → 414.0.0 |
-| Instagram (instaoled+theta) | 🔄 已更新 | ∅ → 414.0.0 |
-| Instagram (regram) | 🔄 已更新 | ∅ → 414.0.0 |
-| Instagram (appassassin) | 🔄 已更新 | ∅ → 414.0.0 |
-| GamePlaytoo | 🔄 已更新 | ∅ → 1.1.1 |
-| maps | 🔄 已更新 | ∅ → 5.2.5 |
+| FlashScore-com | ✅ 无更新 | 26.13.0 |
+| Bloomberg | ✅ 无更新 | 6.72.0 |
+| Threads (threadsaver) | ✅ 无更新 | 457.0.0 |
+| Twitter (nfb+twi) | ✅ 无更新 | 12.42 |
+| Twitter (nfb) | ✅ 无更新 | 12.42 |
+| X (nfb+twi) | ✅ 无更新 | 12.42 |
+| X (nfb) | ✅ 无更新 | 12.42 |
+| SceneBox | ✅ 无更新 | 1.0.2 |
+| YouTube (youmod) | ✅ 无更新 | 21.33.6 |
+| Apollo-Reborn | ✅ 无更新 | 3.6.0 |
+| instagram | ✅ 无更新 | 435.0.0 |
+| YTMUltimate+ | ✅ 无更新 | 9.32.4 |
+| Reddit (redditfilter) | ✅ 无更新 | 2026.32.0 |
+| respriteapp | ✅ 无更新 | 1.59 |
+| 1 | ✅ 无更新 | 8.0.1 |
+| RedditDeluxes | 🔄 已更新 | ∅ → 2026.30.0 |
+| SP | ✅ 无更新 | 9.1.68 |
+| YouTube | ✅ 无更新 | 21.28 |
+| instagram (instaoled) | ✅ 无更新 | 4.10.1.0 |
+| Instagram (igformat+instaoled) | ✅ 无更新 | 414.0.0 |
+| Instagram (instaoled+theta) | ✅ 无更新 | 414.0.0 |
+| Instagram (regram) | ✅ 无更新 | 414.0.0 |
+| Instagram (appassassin) | ✅ 无更新 | 414.0.0 |
+| GamePlaytoo | ✅ 无更新 | 1.1.1 |
+| maps | ✅ 无更新 | 5.2.5 |
 | SONIC AT THE OLYMPIC GAMES | ❔ 无旧条目且未产出 | — |
-| Suicide Squad: Special Ops | 🔄 已更新 | ∅ → 1.1.2 |
-| Cyclemeter | 🔄 已更新 | ∅ → 12.1.36 |
-| imgurmobile | 🔄 已更新 | ∅ → 2025.09.02 |
-| mathgpt | 🔄 已更新 | ∅ → 1.10.4 |
-| Opener | 🔄 已更新 | ∅ → 1.14 |
-| photoenhancer | 🔄 已更新 | ∅ → 1.86.0 |
-| Egern | 🔄 已更新 | ∅ → 1.19.1 |
-| pacerapp | 🔄 已更新 | ∅ → 10.12.1 |
-| TeamSpeak | 🔄 已更新 | ∅ → 3.8.2 |
-| TheAtlanticNewstand | 🔄 已更新 | ∅ → 7.7.7 |
-| glideapp | 🔄 已更新 | ∅ → 18.134 |
-| 3uFPSync (巨魔商店) | 🔄 已更新 | ∅ → 1.0.9 |
-| iPlayer | 🔄 已更新 | ∅ → 2.1.8 |
-| BabyBusPlay | 🔄 已更新 | ∅ → 9.09.0910 |
-| UU远程 (永久会员) | 🔄 已更新 | ∅ → 4.49.2 |
-| 直播流地址 | 🔄 已更新 | ∅ → 1.0.0 |
-| iReloc虚拟定位 (巨魔商店) | 🔄 已更新 | ∅ → 1.1.0 |
-| Splice | 🔄 已更新 | ∅ → 4.28.75 |
-| Sine | 🔄 已更新 | ∅ → 0.30.0 |
-| Noctra | 🔄 已更新 | ∅ → 1.0.3 |
-| 闪卡 | 🔄 已更新 | ∅ → 3.0.2 |
-| 黄果短剧 (酷卡) | 🔄 已更新 | ∅ → 3.4.1 |
-| 怪兽聚合 | 🔄 已更新 | ∅ → 1.0.5 |
-| 腾讯桌球 (全功能) | 🔄 已更新 | ∅ → 3.61.0 |
-| 台球世界 (全功能) | 🔄 已更新 | ∅ → 6.92 |
-| WCLab | 🔄 已更新 | ∅ → 1.0.3 |
-| 玻璃助手 (巨魔商店) | 🔄 已更新 | ∅ → 1.5.2 |
-| UU远程 (解锁会员) | 🔄 已更新 | ∅ → 4.49.2 |
-| Koco Widgets | 🔄 已更新 | ∅ → 1.28.10 |
-| NotePlan | 🔄 已更新 | ∅ → 3.22 |
-| 专注飞机 | 🔄 已更新 | ∅ → 2.1.4 |
-| 天天台球 (全功能) | 🔄 已更新 | ∅ → 7.4.33 |
-| 8 Ball Pool (全功能) | 🔄 已更新 | ∅ → 56.35.0 |
-| 黄豆短剧 (福利软件) | 🔄 已更新 | ∅ → 1.0.0 |
+| Suicide Squad: Special Ops | ✅ 无更新 | 1.1.2 |
+| Cyclemeter | ✅ 无更新 | 12.1.36 |
+| imgurmobile | ✅ 无更新 | 2025.09.02 |
+| mathgpt | ✅ 无更新 | 1.10.4 |
+| Opener | ✅ 无更新 | 1.14 |
+| photoenhancer | ✅ 无更新 | 1.86.0 |
+| Egern | ✅ 无更新 | 1.19.1 |
+| pacerapp | ✅ 无更新 | 10.12.1 |
+| TeamSpeak | ✅ 无更新 | 3.8.2 |
+| TheAtlanticNewstand | ✅ 无更新 | 7.7.7 |
+| glideapp | ✅ 无更新 | 18.134 |
+| 3uFPSync (巨魔商店) | ✅ 无更新 | 1.0.9 |
+| iPlayer | ✅ 无更新 | 2.1.8 |
+| BabyBusPlay | ✅ 无更新 | 9.09.0910 |
+| UU远程 (永久会员) | ✅ 无更新 | 4.49.2 |
+| 直播流地址 | ✅ 无更新 | 1.0.0 |
+| iReloc虚拟定位 (巨魔商店) | ✅ 无更新 | 1.1.0 |
+| Splice | ✅ 无更新 | 4.28.75 |
+| Sine | ✅ 无更新 | 0.30.0 |
+| Noctra | ✅ 无更新 | 1.0.3 |
+| 闪卡 | ✅ 无更新 | 3.0.2 |
+| 黄果短剧 (酷卡) | ✅ 无更新 | 3.4.1 |
+| 怪兽聚合 | ✅ 无更新 | 1.0.5 |
+| 腾讯桌球 (全功能) | ✅ 无更新 | 3.61.0 |
+| 台球世界 (全功能) | ✅ 无更新 | 6.92 |
+| WCLab | ✅ 无更新 | 1.0.3 |
+| 玻璃助手 (巨魔商店) | ✅ 无更新 | 1.5.2 |
+| UU远程 (解锁会员) | ✅ 无更新 | 4.49.2 |
+| Koco Widgets | ✅ 无更新 | 1.28.10 |
+| NotePlan | ✅ 无更新 | 3.22 |
+| 专注飞机 | ✅ 无更新 | 2.1.4 |
+| 天天台球 (全功能) | ✅ 无更新 | 7.4.33 |
+| 8 Ball Pool (全功能) | ✅ 无更新 | 56.35.0 |
+| 黄豆短剧 (福利软件) | ✅ 无更新 | 1.0.0 |
 | 91二改 | ❔ 无旧条目且未产出（频道中未找到匹配的 .ipa 文件） | — |
-| PlantApp | 🔄 已更新 | ∅ → 3.7.4 |
-| 启用爱马仕表盘_HermesEnabler | 🔄 已更新 | ∅ → 1.4.1 |
-| Hex | 🔄 已更新 | ∅ → 1.0.4 |
-| 神奇消除笔 | 🔄 已更新 | ∅ → 5.3.2 |
-| 包裹助手 | 🔄 已更新 | ∅ → 1.2.0 |
+| PlantApp | ✅ 无更新 | 3.7.4 |
+| 启用爱马仕表盘_HermesEnabler | ✅ 无更新 | 1.4.1 |
+| Hex | ✅ 无更新 | 1.0.4 |
+| 神奇消除笔 | ✅ 无更新 | 5.3.2 |
+| 包裹助手 | ✅ 无更新 | 1.2.0 |
 
-共 131 个 App：更新 64 · 无更新 63 · 失败 1 · 缺片段 0
+共 131 个 App：更新 2 · 无更新 126 · 失败 1 · 缺片段 0
 
 **[完整更新日志 →](CHANGELOG.md)**
 <!-- changelog:end -->
