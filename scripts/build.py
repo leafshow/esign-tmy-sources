@@ -1633,6 +1633,9 @@ def cmd_only(app_id, fragment_path):
     entry, err = process_one(candidates[0], existing, existing_by_bid, tg_state, state_key=state_key)
     if not isinstance(entry, dict):
         entry = None
+    elif isinstance(entry, dict):
+        # 无更新/回落时 entry 可能是同 bundleId 的其它变体，必须写回当前 config id
+        entry["id"] = app_id
     frag_path = Path(fragment_path)
     frag_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {"id": app_id, "entry": entry, "error": err}
@@ -1808,8 +1811,8 @@ def cmd_merge(frag_dir):
         if isinstance(entry, dict):
             existing = find_existing(app_cfg, existing_by_bid, existing_by_name, existing_by_id)
             entry.pop("_tgState", None)
-            # 片段外层带 config id；写入 entry 使 dedupe 能区分同 bundleId 的不同变体
-            entry.setdefault("id", app_id)
+            # 片段外层带 config id；强制写回使 dedupe 能区分同 bundleId 的不同变体
+            entry["id"] = app_id
             # 频道里的包体可能不是最新版；禁止低版本覆盖已发布的高版本。
             # 仅当 existing 与当前配置是同一 id（或 existing 无 id）时才可比，
             # 否则同 bundleId 的其它变体会被当成基线，导致新变体被对方的旧条目吞掉。

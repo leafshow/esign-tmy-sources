@@ -110,7 +110,7 @@ https://raw.githubusercontent.com/tomoya06/esign-tmy-sources/main/app.json
 - Telegram IPA 上传时将群组原始文件名转换为 GitHub 接受的 ASCII 安全名，并附加原始文件名的 MD5 前 8 位防重；`app.json` 使用 GitHub 返回的实际资产名。应用名称优先读取包内 `CFBundleDisplayName`，图标从 IPA 内提取后写入 `assets/icons/` 并用 `raw.githubusercontent.com` 提供
 - IPA 转存到本仓库 `ipa-store` Release 资产（TG 文件链接会过期必须转存；GitHub Release 直链永久有效则直接引用），每轮 merge 后使用 `GITHUB_TOKEN` 清理未被 `app.json` 引用的历史 ipa 资产
 - 所有 `github.com` 下载链接在输出层自动加 gh-proxy 镜像前缀，提升国内可达性
-- 生成 `app.json` 时按配置 `id` 去重（同 `bundleIdentifier` 的多个变体各自独立），同一应用只保留最新版本
+- 生成 `app.json` 时按配置 `id` 去重（同 `bundleIdentifier` 的多个变体各自独立），同一应用只保留最新版本；同步片段与 merge 阶段都会把 config `id` 强制写回条目，避免同 `bundleIdentifier` 变体在无更新回落时共用另一个变体的条目而被去重折叠
 - 每轮检查结果写入 [CHANGELOG.md](CHANGELOG.md)（保留最近 60 轮）并刷新上方"最近更新"区块
 
 ## 维护
