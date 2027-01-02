@@ -739,21 +739,6 @@
       "id": "wloc虚拟定位_代理工具版"
     },
     {
-      "name": "wloc",
-      "bundleIdentifier": "com.yu9191.wloc",
-      "developerName": "ResourcePlanet",
-      "version": "1.0.8",
-      "versionDate": "2026-11-20T08:55:27+00:00",
-      "versionDescription": "需要 🍎 iOS 27 系统\n\n🗺️ Wloc 隧道版\n以 Wloc 自身为 VPN 隧道，无需跳转 localdevvpn\n🔌 无需 Wi-Fi，数据也可虚拟定位\n🆕 1.0.8\n • 可搜索境外地点\n搜索框右边新增地球按钮，点亮后即可搜索国外地点——国内地图数据搜不到国外，这个走的是另一套全球地图。关掉地球仍是原来的国内搜索。\n • 中文也能搜\n输入中文会自动翻译成英文再搜（国外地图大多没收录中文名，直接搜常搜不到）。常见地标中英文都能搜到。\n • 首次中文搜索需下载语言包\n第一次用中文搜境外时，系统会弹窗让你下载「简体中文→英文」翻译包（用的是苹果系统自带的设备端翻译）。点同意下载一次即可，之后完全离线、很快，不再弹（以前下载过不会显示）\n\n更多说明请查看 🗺️ Wloc 频道",
-      "downloadURL": "https://gh-proxy.com/https://github.com/leafshow/esign-tmy-sources/releases/download/ipa-store/Wloc__1.0.8_2bdf5d24.ipa",
-      "localizedDescription": "",
-      "iconURL": "https://raw.githubusercontent.com/leafshow/esign-tmy-sources/main/assets/icons/wloc_-b15914ae.png",
-      "tintColor": "007AFF",
-      "size": 1704075,
-      "type": 1,
-      "id": "wloc虚拟定位_自带隧道版"
-    },
-    {
       "name": "YouTube",
       "bundleIdentifier": "com.google.ios.youtube",
       "developerName": "ResourcePlanet",
