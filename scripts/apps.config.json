@@ -101,7 +101,7 @@
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ryukgram",
-        "filenamePattern": "(?i)^ryukgram_\\d.*\\.ipa$",
+        "filenamePattern": "(?i)^RyukGram\\-No\\-Plugins_2\\.2\\.0_IG460\\.0\\.0\\.ipa$",
         "versionPattern": "(\\d+(?:\\.\\d+)+)",
         "limit": 100
       },
@@ -119,7 +119,7 @@
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ciesipas",
-        "filenamePattern": "(?i)^com\\.soundcloud\\.touchapp.*\\.ipa$",
+        "filenamePattern": "(?i)^SoundCloud\\ 9\\.1\\.0\\ \\(NexaSC\\-b5\\)\\ \\[@ipavault\\]\\.ipa$",
         "versionPattern": "(\\d+(?:\\.\\d+)+[-_]NexaSC-?b\\d+|-NexaSCb\\d+)",
         "limit": 150
       },
@@ -599,7 +599,7 @@
       "updateSource": null,
       "telegram": {
         "channel": "https://t.me/ResourcePlanet",
-        "filenamePattern": "(?i)^One\\-1021.*\\.ipa$",
+        "filenamePattern": "(?i)^One_1\\.7\\.2\\.ipa$",
         "versionPattern": null,
         "limit": 150
       },
@@ -1131,6 +1131,1326 @@
         "limit": 150
       },
       "enabled": true
+    },
+    {
+      "id": "tg-flashscorecom-b21e4262",
+      "name": "FlashScore-com",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "eu.livesport.FlashScore-com",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^eu\\.livesport\\.FlashScore\\-com\\-26\\.13\\.0\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|flashscorecom|"
+    },
+    {
+      "id": "tg-bloomberg-b6e644e7",
+      "name": "Bloomberg",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.bloomberg.Bloomberg",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^com\\.bloomberg\\.Bloomberg\\-6\\.72\\.0\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|bloomberg|"
+    },
+    {
+      "id": "tg-threads-threadsaver-0ae28828",
+      "name": "Threads (threadsaver)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.burbn.barcelona",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^Threads\\ 457\\.0\\.0\\ \\(ThreadSaver\\)\\ \\[@ipavault\\]\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|threads|threadsaver"
+    },
+    {
+      "id": "tg-twitter-nfb-twi-1a38770a",
+      "name": "Twitter (nfb+twi)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.atebits.Tweetie2",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^Twitter\\ 12\\.42\\ NFB\\+TWI\\ 7\\.3\\.1\\ \\[@ipavault\\]\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|twitter|nfb+twi"
+    },
+    {
+      "id": "tg-twitter-nfb-d0acd07a",
+      "name": "Twitter (nfb)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.atebits.Tweetie2",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^Twitter\\ 12\\.42\\ NFB\\ 7\\.3\\.1\\ \\[@ipavault\\]\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|twitter|nfb"
+    },
+    {
+      "id": "tg-x-nfb-twi-2e17ec3d",
+      "name": "X (nfb+twi)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.atebits.Tweetie2",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^X\\ 12\\.42\\ NFB\\+TWI\\ 7\\.3\\.1\\ \\[@ipavault\\]\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|x|nfb+twi"
+    },
+    {
+      "id": "tg-x-nfb-82702cdc",
+      "name": "X (nfb)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.atebits.Tweetie2",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^X\\ 12\\.42\\ NFB\\ 7\\.3\\.1\\ \\[@ipavault\\]\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|x|nfb"
+    },
+    {
+      "id": "tg-scenebox-9dbffe5d",
+      "name": "SceneBox",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "app.scenebox.SceneBox",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^SceneBox\\-1\\.0\\.2\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|scenebox|"
+    },
+    {
+      "id": "tg-youtube-youmod-e9277b25",
+      "name": "YouTube (youmod)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.google.ios.youtube",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^YouTube\\ 21\\.33\\.6\\ \\(YouMod\\ 2\\.0\\.0\\)\\ \\[@ipavault\\]\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|youtube|youmod"
+    },
+    {
+      "id": "tg-apolloreborn-cfa45d96",
+      "name": "Apollo-Reborn",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.christianselig.Apollo",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^Apollo\\-Reborn\\-3\\.6\\.0\\-GLASS\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|apolloreborn|"
+    },
+    {
+      "id": "tg-instagram-9e2b124d",
+      "name": "instagram",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.burbn.instagram",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^com\\.burbn\\.instagram\\-435\\.0\\.0\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|instagram|"
+    },
+    {
+      "id": "tg-ytmultimate-a267e5d2",
+      "name": "YTMUltimate+",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.google.ios.youtubemusic",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^YTMUltimate\\+\\ 9\\.32\\.4\\ \\[@ipavault\\]\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|ytmultimate|"
+    },
+    {
+      "id": "tg-reddit-redditfilter-4f51c122",
+      "name": "Reddit (redditfilter)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.reddit.Reddit",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^Reddit\\ 2026\\.32\\.0\\ \\(RedditFilter\\)\\ \\[@ipavault\\]\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|reddit|redditfilter"
+    },
+    {
+      "id": "tg-respriteapp-f1568800",
+      "name": "respriteapp",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.fengeon.respriteapp",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^com\\.fengeon\\.respriteapp\\-1\\.59\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|respriteapp|"
+    },
+    {
+      "id": "tg-1-eaffb9fb",
+      "name": "1",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "io.fitplan.momentus.1",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^io\\.fitplan\\.momentus\\.1\\-8\\.0\\.1\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|1|"
+    },
+    {
+      "id": "tg-redditdeluxes-efa5f000",
+      "name": "RedditDeluxes",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^RedditDeluxes_2026\\.30\\.0_Jacks_Apps\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|redditdeluxes|"
+    },
+    {
+      "id": "tg-sp-d35284e3",
+      "name": "SP",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.spotify.client",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^\\[TG@i_osd\\]SP_9\\.1\\.68_GS\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|sp|"
+    },
+    {
+      "id": "tg-youtube-2aed5a38",
+      "name": "YouTube",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.google.ios.youtube",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^YouTube_21\\.28_YTKillerPlus_5\\.9\\.9\\-cracked\\[lowiqentity\\]\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|youtube|"
+    },
+    {
+      "id": "tg-instagram-instaoled-7f0d4abd",
+      "name": "instagram (instaoled)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.burbn.instagram",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^com\\.burbn\\.instagram\\-4\\.10\\.1\\.0_InstaOLED\\&RegramCrack\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|instagram|instaoled"
+    },
+    {
+      "id": "tg-instagram-igformat-instaoled-cf6bc072",
+      "name": "Instagram (igformat+instaoled)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.burbn.instagram",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^Instagram_v414\\.0\\.0\\-InstaOLED\\&IGFormat\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|instagram|igformat+instaoled"
+    },
+    {
+      "id": "tg-instagram-instaoled-theta-c2782ab1",
+      "name": "Instagram (instaoled+theta)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.burbn.instagram",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^Instagram_v414\\.0\\.0\\-InstaOLED\\&Theta5\\.0\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|instagram|instaoled+theta"
+    },
+    {
+      "id": "tg-instagram-regram-1a878bbe",
+      "name": "Instagram (regram)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.burbn.instagram",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^Instagram_v414\\.0\\.0_Regram2\\.5\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|instagram|regram"
+    },
+    {
+      "id": "tg-instagram-appassassin-c577ee4d",
+      "name": "Instagram (appassassin)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.burbn.instagram",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^Instagram_v414\\.0\\.0\\-AppAssassin_@iosdecrypted_injected\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|instagram|appassassin"
+    },
+    {
+      "id": "tg-gameplaytoo-24185859",
+      "name": "GamePlaytoo",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.rtmtree.GamePlaytoo",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^com\\.rtmtree\\.GamePlaytoo_1\\.1\\.1\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|gameplaytoo|"
+    },
+    {
+      "id": "tg-maps-c0351310",
+      "name": "maps",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "net.osmand.maps",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^net\\.osmand\\.maps\\-5\\.2\\.5\\.ipa\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|maps|"
+    },
+    {
+      "id": "tg-sonicattheolympicgames-be72cd5e",
+      "name": "SONIC AT THE OLYMPIC GAMES",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^SONIC\\ AT\\ THE\\ OLYMPIC\\ GAMES\\ \\(1\\.0\\.0\\)\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|sonicattheolympicgames|"
+    },
+    {
+      "id": "tg-suicidesquadspecialops-935924a3",
+      "name": "Suicide Squad: Special Ops",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.wb.suicidesquad.so",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^Suicide\\ Squad:\\ Special\\ Ops\\ \\(1\\.1\\.2\\)\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|suicidesquadspecialops|"
+    },
+    {
+      "id": "tg-cyclemeter-21b9af07",
+      "name": "Cyclemeter",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.abvio.Cyclemeter",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^com\\.abvio\\.Cyclemeter\\-12\\.1\\.36\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|cyclemeter|"
+    },
+    {
+      "id": "tg-imgurmobile-fbd1e39b",
+      "name": "imgurmobile",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "imgurmobile",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^imgurmobile\\-2025\\.09\\.02\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|imgurmobile|"
+    },
+    {
+      "id": "tg-mathgpt-d8e23301",
+      "name": "mathgpt",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.mathgptllc.mathgpt",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^com\\.mathgptllc\\.mathgpt\\-1\\.10\\.4\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|mathgpt|"
+    },
+    {
+      "id": "tg-opener-ba9584d0",
+      "name": "Opener",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.tijo.opener.Opener",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^com\\.tijo\\.opener\\.Opener\\-1\\.14\\-patched\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|opener|"
+    },
+    {
+      "id": "tg-photoenhancer-016af609",
+      "name": "photoenhancer",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.hitpaw.photoenhancer",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^com\\.hitpaw\\.photoenhancer\\-1\\.86\\.0\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|photoenhancer|"
+    },
+    {
+      "id": "tg-egern-7d124dda",
+      "name": "Egern",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.bytecrossing.Egern",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^Egern\\-1\\.19\\.1_patched_nofix\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|egern|"
+    },
+    {
+      "id": "tg-pacerapp-c457af2a",
+      "name": "pacerapp",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.pacer.pacerapp",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^com\\.pacer\\.pacerapp\\-10\\.12\\.1\\-patched\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|pacerapp|"
+    },
+    {
+      "id": "tg-teamspeak-a4827a33",
+      "name": "TeamSpeak",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.teamspeak.teamspeak",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^TeamSpeak_3\\.8\\.2\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|teamspeak|"
+    },
+    {
+      "id": "tg-theatlanticnewstand-b18d5da7",
+      "name": "TheAtlanticNewstand",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.rarewire.TheAtlanticNewstand",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^com\\.rarewire\\.TheAtlanticNewstand\\-7\\.7\\.7\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|theatlanticnewstand|"
+    },
+    {
+      "id": "tg-glideapp-ad170ab9",
+      "name": "glideapp",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.glidetalk.glideapp",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ciesipas",
+        "filenamePattern": "(?i)^com\\.glidetalk\\.glideapp\\-18\\.134\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ciesipas|glideapp|"
+    },
+    {
+      "id": "tg-3ufpsync--91234759",
+      "name": "3uFPSync (巨魔商店)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.sociart.fpsync",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^3uFPSync_1\\.0\\.9@巨魔商店\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|3ufpsync|巨魔商店"
+    },
+    {
+      "id": "tg-hwiplayer-c27d16a7",
+      "name": "iPlayer",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.kang.iPlayer.swift",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^🄷🅆\\ iPlayer_2\\.1\\.8\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|hwiplayer|"
+    },
+    {
+      "id": "tg-babybusplay-991578a3",
+      "name": "BabyBusPlay",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.sinyee.babybus.recommendapp.global",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^BabyBusPlay_9\\.09\\.0910_𝑌𝑄𝐶\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|babybusplay|"
+    },
+    {
+      "id": "tg-uu--d6e149fe",
+      "name": "UU远程 (永久会员)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.netease.uuremote",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^UU远程_4\\.49\\.2_永久会员\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|uu远程|永久会员"
+    },
+    {
+      "id": "tg-app-5794e7f3",
+      "name": "直播流地址",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "im.mjh.LiveStreamFetcher",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^直播流地址v1\\.0\\.0\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|直播流地址|"
+    },
+    {
+      "id": "tg-ireloc--76e8561a",
+      "name": "iReloc虚拟定位 (巨魔商店)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.ireloc.ios",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^iReloc虚拟定位_1\\.1\\.0@巨魔商店\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|ireloc虚拟定位|巨魔商店"
+    },
+    {
+      "id": "tg-splice-84ecce4b",
+      "name": "Splice",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.path36.SpliceFree",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^Splice_4\\.28\\.75_𝑌𝑄𝐶\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|splice|"
+    },
+    {
+      "id": "tg-sine-f2eadd17",
+      "name": "Sine",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.maoi.sine",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^Sine_0\\.30\\.0_𝑌𝑄𝐶\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|sine|"
+    },
+    {
+      "id": "tg-noctra-546e0d35",
+      "name": "Noctra",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "cn.zijiu522.noctra",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^Noctra_1\\.0\\.3_𝑌𝑄𝐶\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|noctra|"
+    },
+    {
+      "id": "tg-app-44089ab0",
+      "name": "闪卡",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.lm.william.TwinklingCard",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^闪卡_3\\.0\\.2_𝑌𝑄𝐶\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|闪卡|"
+    },
+    {
+      "id": "tg-app--9342c513",
+      "name": "黄果短剧 (酷卡)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.hghubx.app",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^黄果短剧_3\\.4\\.1_酷卡\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|黄果短剧|酷卡"
+    },
+    {
+      "id": "tg-app-8355a72f",
+      "name": "怪兽聚合",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.look.vbox",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^怪兽聚合_1\\.0\\.5\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|怪兽聚合|"
+    },
+    {
+      "id": "tg-app--b10cb8ec",
+      "name": "腾讯桌球 (全功能)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.tencent.pocket",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^腾讯桌球_3\\.61\\.0_全功能\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|腾讯桌球|全功能"
+    },
+    {
+      "id": "tg-app--8d070177",
+      "name": "台球世界 (全功能)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.dreamtop.DevelopBall8",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^台球世界_6\\.92_全功能\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|台球世界|全功能"
+    },
+    {
+      "id": "tg-wclab-c8882f22",
+      "name": "WCLab",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.huami.wclab",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^WCLab_1\\.0\\.3\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|wclab|"
+    },
+    {
+      "id": "tg-app--d8f6d4e5",
+      "name": "玻璃助手 (巨魔商店)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.ssdsl.qqglasshelper",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^玻璃助手_1\\.5\\.2@巨魔商店\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|玻璃助手|巨魔商店"
+    },
+    {
+      "id": "tg-uu--d52320fb",
+      "name": "UU远程 (解锁会员)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.netease.uuremote",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^UU远程_4\\.49\\.2_解锁会员\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|uu远程|解锁会员"
+    },
+    {
+      "id": "tg-hwkocowidgets-a42e8e76",
+      "name": "Koco Widgets",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.niko.PocketWidgetsApp",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^🄷🅆\\ Koco\\ Widgets_1\\.28\\.10\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|hwkocowidgets|"
+    },
+    {
+      "id": "tg-noteplan-7594d83f",
+      "name": "NotePlan",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "co.noteplan.NotePlan3",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^NotePlan_3\\.22_𝑌𝑄𝐶\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|noteplan|"
+    },
+    {
+      "id": "tg-app-54dce602",
+      "name": "专注飞机",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "net.cementpla.FocusFlights",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^专注飞机_2\\.1\\.4_𝑌𝑄𝐶\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|专注飞机|"
+    },
+    {
+      "id": "tg-app--243a2361",
+      "name": "天天台球 (全功能)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.xianqu.szyg",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^天天台球_7\\.4\\.33_全功能\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|天天台球|全功能"
+    },
+    {
+      "id": "tg-8ballpool--338300a1",
+      "name": "8 Ball Pool (全功能)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.miniclip.8ballpoolmult36",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^8\\ Ball\\ Pool_56\\.35\\.0_全功能\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|8ballpool|全功能"
+    },
+    {
+      "id": "tg-app--dc6f55a6",
+      "name": "黄豆短剧 (福利软件)",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.macxk.HDDJ",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^黄豆短剧_1\\.0\\.0_福利软件\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|黄豆短剧|福利软件"
+    },
+    {
+      "id": "tg-91-d1332be5",
+      "name": "91二改",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^91二改\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|91二改|"
+    },
+    {
+      "id": "tg-plantapp-7ff89db0",
+      "name": "PlantApp",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.scaleup.plantid",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^PlantApp_3\\.7\\.4_𝑌𝑄𝐶\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|plantapp|"
+    },
+    {
+      "id": "tg-hermesenabler-23a87473",
+      "name": "启用爱马仕表盘_HermesEnabler",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.example.HermesEnabler",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^启用爱马仕表盘_HermesEnabler_1\\.4\\.1\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|启用爱马仕表盘hermesenabler|"
+    },
+    {
+      "id": "tg-hex-9202ebe0",
+      "name": "Hex",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "anomaly.hex.mobile",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^Hex_1\\.0\\.4\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|hex|"
+    },
+    {
+      "id": "tg-hw-271be22e",
+      "name": "神奇消除笔",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.skysoft.removalfree",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^🄷🅆\\ 神奇消除笔_5\\.3\\.2\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|hw神奇消除笔|"
+    },
+    {
+      "id": "tg-app-ae81925c",
+      "name": "包裹助手",
+      "iconURL": "",
+      "tintColor": "",
+      "developerName": "",
+      "localizedDescription": "",
+      "versionDescription": "",
+      "bundleIdentifier": "com.macxk.Box",
+      "updateSource": null,
+      "telegram": {
+        "channel": "https://t.me/ResourcePlanet",
+        "filenamePattern": "(?i)^包裹助手\\-1\\.2\\.0\\.ipa$",
+        "versionPattern": "(\\d+(?:[._]\\d+)+)",
+        "limit": 2000
+      },
+      "enabled": true,
+      "autoDiscovered": true,
+      "discoveryKey": "@ResourcePlanet|包裹助手|"
     }
   ],
   "downloadMirror": "https://gh-proxy.com/"
